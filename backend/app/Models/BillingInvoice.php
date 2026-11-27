@@ -16,6 +16,8 @@ class BillingInvoice extends Model
     public const TIPO_FACTURA = '01';
     public const TIPO_BOLETA = '03';
 
+    public const FORMATO_NUMERO = '/^[FB][A-Z0-9]{3}-[0-9]{1,8}$/';
+
     protected $table = 'comprobantes_cobranza';
 
     protected $fillable = [
