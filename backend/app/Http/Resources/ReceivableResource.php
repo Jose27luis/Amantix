@@ -9,6 +9,7 @@ use App\Models\PaymentApplication;
 use App\Models\Receivable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Str;
 
 class ReceivableResource extends JsonResource
 {
@@ -29,6 +30,10 @@ class ReceivableResource extends JsonResource
                 'telefono' => $cuenta->empresa->telefono,
             ] : null,
             'producto' => $cuenta->relationLoaded('suscripcion') ? $cuenta->suscripcion?->producto?->nombre : null,
+            'producto_id' => $cuenta->relationLoaded('suscripcion') ? $cuenta->suscripcion?->producto_id : null,
+            'cuenta_externa' => $cuenta->relationLoaded('suscripcion') && is_string($cuenta->suscripcion?->cuenta_externa)
+                ? Str::after($cuenta->suscripcion->cuenta_externa, ':')
+                : null,
             'concepto' => $cuenta->concepto,
             'periodo_inicio' => $cuenta->periodo_inicio?->toDateString(),
             'periodo_fin' => $cuenta->periodo_fin?->toDateString(),
