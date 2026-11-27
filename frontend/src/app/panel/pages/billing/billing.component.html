@@ -288,21 +288,27 @@
   } @else {
     <form class="card filters" (ngSubmit)="filtrar()">
       <div class="field field-search">
-        <label for="buscar">Buscar</label>
+        <label for="buscar">Buscar por cliente, RUC o concepto</label>
         <input id="buscar" type="search" name="buscar" [(ngModel)]="buscar" />
-        <span class="field-help">Cliente, RUC o concepto</span>
       </div>
       <div class="field">
-        <label for="estado">Mostrar</label>
-        <select id="estado" name="estado" [(ngModel)]="estado">
+        <label for="sistema">Sistema</label>
+        <select id="sistema" name="sistema" [ngModel]="sistema()" (ngModelChange)="elegirSistema($event)">
+          <option [ngValue]="null">Todos los sistemas</option>
+          @for (item of resumen()?.sistemas ?? []; track item.id) {
+            <option [ngValue]="item.id">{{ item.nombre }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado" [(ngModel)]="estado" (ngModelChange)="filtrar()">
           @for (item of filtros; track item.valor) {
             <option [value]="item.valor">{{ item.etiqueta }}</option>
           }
         </select>
       </div>
-      <div class="filter-actions">
-        <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
-      </div>
+      <button type="submit" class="btn btn-primary filter-submit">Buscar</button>
     </form>
 
     @if (accion(); as activa) {
