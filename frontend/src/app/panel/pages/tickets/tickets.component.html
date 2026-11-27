@@ -18,9 +18,8 @@
 
   <form class="card filters" (ngSubmit)="filtrar()">
     <div class="field field-search">
-      <label for="buscar">Buscar</label>
+      <label for="buscar">{{ sesion.esAdministrador() ? 'Buscar por asunto, código, empresa o RUC' : 'Buscar por asunto o código' }}</label>
       <input id="buscar" type="search" name="buscar" [(ngModel)]="buscar" />
-      <span class="field-help">{{ sesion.esAdministrador() ? 'Asunto, código, empresa o RUC' : 'Asunto o código' }}</span>
     </div>
     <div class="field">
       <label for="estado">Estado</label>
