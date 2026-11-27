@@ -24,6 +24,7 @@ export interface FiltrosCuenta {
   readonly buscar: string;
   readonly estado: FiltroCuenta;
   readonly empresa_id: string;
+  readonly producto_id: number | null;
   readonly page: number;
 }
 
@@ -31,6 +32,7 @@ export interface FiltrosPago {
   readonly buscar: string;
   readonly estado: EstadoPago;
   readonly empresa_id: string;
+  readonly producto_id: number | null;
   readonly page: number;
 }
 
@@ -72,6 +74,9 @@ export class BillingApiService {
     if (filtros.empresa_id !== '') {
       parametros = parametros.set('empresa_id', filtros.empresa_id);
     }
+    if (filtros.producto_id !== null) {
+      parametros = parametros.set('producto_id', filtros.producto_id);
+    }
 
     return this.http.get<Paginado<CuentaCobrar>>('/api/admin/billing/receivables', { params: parametros });
   }
@@ -83,6 +88,9 @@ export class BillingApiService {
     }
     if (filtros.empresa_id !== '') {
       parametros = parametros.set('empresa_id', filtros.empresa_id);
+    }
+    if (filtros.producto_id !== null) {
+      parametros = parametros.set('producto_id', filtros.producto_id);
     }
 
     return this.http.get<Paginado<PagoReportado>>('/api/admin/billing/payments', { params: parametros });
