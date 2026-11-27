@@ -29,6 +29,7 @@ class Integration extends Model
     {
         return [
             'activo' => 'boolean',
+            'confirma_cobros' => 'boolean',
             'ultimo_uso_at' => 'datetime',
         ];
     }
