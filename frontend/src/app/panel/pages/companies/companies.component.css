@@ -6,11 +6,10 @@
   flex: 2 1 260px;
 }
 
-.filter-actions {
-  display: flex;
-  gap: 8px;
-  align-self: flex-start;
-  margin-top: 24px;
+.filter-submit {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 22px;
 }
 
 .spaced {
