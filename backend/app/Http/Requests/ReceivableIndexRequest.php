@@ -18,6 +18,7 @@ class ReceivableIndexRequest extends FormRequest
             'buscar' => ['nullable', 'string', 'max:120'],
             'estado' => ['nullable', Rule::in($estados)],
             'empresa_id' => ['nullable', 'integer', 'exists:empresas,id'],
+            'producto_id' => ['nullable', 'integer', 'exists:productos,id'],
         ];
     }
 }
