@@ -418,6 +418,83 @@
   font-family: var(--font-body);
 }
 
+.sis-0 { --sis: var(--steel); --sis-claro: var(--steel-50); }
+.sis-1 { --sis: var(--teal); --sis-claro: var(--teal-50); }
+.sis-2 { --sis: var(--danger); --sis-claro: var(--danger-50); }
+.sis-3 { --sis: var(--brass-dark); --sis-claro: var(--brass-50); }
+.sis-4 { --sis: #4B4F8F; --sis-claro: #ECEDF7; }
+
+.sistemas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  text-align: left;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cloud);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--sis);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.sistema:hover { border-color: var(--sis); }
+
+.sistema.activo {
+  background: var(--sis-claro);
+  border-color: var(--sis);
+  box-shadow: 0 0 0 2px var(--sis-claro);
+}
+
+.sistema-nombre {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sis);
+}
+
+.sistema-clientes {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.sistema-clientes small {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.sistema-linea {
+  font-size: 0.8rem;
+  color: var(--slate);
+}
+
+.sistema-linea.atrasado { color: var(--danger); font-weight: 600; }
+
+.chip-sis {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--sis);
+  background: var(--sis-claro);
+  border: 1px solid var(--sis);
+}
+
 @media (max-width: 900px) {
   .kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
