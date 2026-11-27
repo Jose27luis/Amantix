@@ -285,6 +285,7 @@ export interface PagoReportado {
   readonly id: number;
   readonly cuenta_id: number | null;
   readonly empresa: EmpresaResumen | null;
+  readonly sistemas: readonly { readonly id: number; readonly nombre: string }[];
   readonly deuda_empresa: number | null;
   readonly monto: number;
   readonly monto_reportado: number | null;
@@ -326,6 +327,8 @@ export interface CuentaCobrar {
   readonly id: number;
   readonly empresa: EmpresaResumen | null;
   readonly producto: string | null;
+  readonly producto_id: number | null;
+  readonly cuenta_externa: string | null;
   readonly concepto: string;
   readonly periodo_inicio: string | null;
   readonly periodo_fin: string | null;
@@ -348,6 +351,18 @@ export interface ResumenCobranza {
   readonly monto_vencido: number;
   readonly pagos_en_revision: number;
   readonly cobrado_mes: number;
+  readonly sistemas: readonly SistemaCobranza[];
+}
+
+export interface SistemaCobranza {
+  readonly id: number;
+  readonly nombre: string;
+  readonly clientes: number;
+  readonly suspendidos: number;
+  readonly por_cobrar: number;
+  readonly deudores: number;
+  readonly vencido: number;
+  readonly morosos: number;
 }
 
 export interface MetodoPagoCuenta {
