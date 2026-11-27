@@ -395,6 +395,7 @@ export interface DatosPago {
   readonly monto: string;
   readonly cuenta_id: number | null;
   readonly clave_idempotencia: string;
+  readonly comprobante_numero?: string;
 }
 
 export interface AjustePago {
