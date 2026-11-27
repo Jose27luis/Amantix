@@ -67,13 +67,12 @@
 
   <form class="card filters" (ngSubmit)="filtrar()">
     <div class="field field-search">
-      <label for="buscar">Buscar</label>
+      <label for="buscar">Buscar por razón social, RUC, contacto o correo</label>
       <input id="buscar" type="search" name="buscar" [(ngModel)]="buscar" />
-      <span class="field-help">Razón social, RUC, contacto o correo</span>
     </div>
     <div class="field">
       <label for="producto">Producto activo</label>
-      <select id="producto" name="producto" [(ngModel)]="productoId">
+      <select id="producto" name="producto" [(ngModel)]="productoId" (ngModelChange)="filtrar()">
         <option value="">Todos</option>
         @for (producto of productos(); track producto.id) {
           <option [value]="producto.id">{{ producto.nombre }}</option>
@@ -82,7 +81,7 @@
     </div>
     <div class="field">
       <label for="situacion">Situación</label>
-      <select id="situacion" name="situacion" [(ngModel)]="situacion">
+      <select id="situacion" name="situacion" [(ngModel)]="situacion" (ngModelChange)="filtrar()">
         <option value="">Todos</option>
         <option value="con_deuda">Con deuda</option>
         <option value="vencidos">Con pagos vencidos</option>
@@ -91,16 +90,14 @@
     </div>
     <div class="field">
       <label for="renueva">Próximo cobro</label>
-      <select id="renueva" name="renueva" [(ngModel)]="renuevaEn">
+      <select id="renueva" name="renueva" [(ngModel)]="renuevaEn" (ngModelChange)="filtrar()">
         <option value="">Cualquier fecha</option>
         <option value="7">Próximos 7 días</option>
         <option value="30">Próximos 30 días</option>
         <option value="60">Próximos 60 días</option>
       </select>
     </div>
-    <div class="filter-actions">
-      <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
-    </div>
+    <button type="submit" class="btn btn-primary filter-submit">Buscar</button>
   </form>
 
   @if (error(); as mensaje) {
