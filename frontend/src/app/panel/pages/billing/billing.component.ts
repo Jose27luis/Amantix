@@ -18,6 +18,7 @@ import {
   PagoReportado,
   Paginado,
   ResumenCobranza,
+  SistemaCobranza,
 } from '../../models/panel.models';
 import {
   enlaceWhatsapp,
@@ -79,6 +80,7 @@ export class BillingComponent {
   protected buscarPago = '';
   protected readonly estadoPago = signal<EstadoPago>('en_revision');
   protected readonly empresaId: string;
+  protected readonly sistema = signal<number | null>(null);
   private pagina = 1;
   private paginaPagos = 1;
 
@@ -133,6 +135,26 @@ export class BillingComponent {
   protected filtrar(): void {
     this.pagina = 1;
     this.cargarCuentas();
+  }
+
+  protected elegirSistema(id: number | null): void {
+    this.sistema.set(id);
+    this.pagina = 1;
+    this.paginaPagos = 1;
+    this.cargarCuentas();
+    this.cargarPagos();
+  }
+
+  protected totalClientes(resumen: ResumenCobranza): number {
+    return resumen.sistemas.reduce((suma: number, sistema: SistemaCobranza) => suma + sistema.clientes, 0);
+  }
+
+  protected tonoSistema(id: number | null): string {
+    return id === null ? 'sis-0' : `sis-${((id - 1) % 4) + 1}`;
+  }
+
+  protected nombreSistema(id: number | null): string {
+    return this.resumen()?.sistemas.find((sistema: SistemaCobranza) => sistema.id === id)?.nombre ?? '';
   }
 
   protected irA(pagina: number): void {
@@ -438,7 +460,7 @@ export class BillingComponent {
   private cargarPagos(): void {
     this.cargandoPagos.set(true);
     this.api
-      .pagos({ buscar: this.buscarPago, estado: this.estadoPago(), empresa_id: this.empresaId, page: this.paginaPagos })
+      .pagos({ buscar: this.buscarPago, estado: this.estadoPago(), empresa_id: this.empresaId, producto_id: this.sistema(), page: this.paginaPagos })
       .pipe(finalize(() => this.cargandoPagos.set(false)))
       .subscribe({
         next: (resultado: Paginado<PagoReportado>) => {
@@ -455,7 +477,7 @@ export class BillingComponent {
 
   private cargarCuentas(): void {
     this.cargando.set(true);
-    this.api.cuentas({ buscar: this.buscar, estado: this.estado, empresa_id: this.empresaId, page: this.pagina }).subscribe({
+    this.api.cuentas({ buscar: this.buscar, estado: this.estado, empresa_id: this.empresaId, producto_id: this.sistema(), page: this.pagina }).subscribe({
       next: (resultado: Paginado<CuentaCobrar>) => {
         this.cuentas.set(resultado);
         this.cargando.set(false);
