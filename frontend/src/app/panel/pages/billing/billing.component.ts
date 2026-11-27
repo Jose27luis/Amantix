@@ -101,6 +101,7 @@ export class BillingComponent {
   protected cobroCon = '';
   protected captura: File | null = null;
   protected motivoAnulacion = '';
+  protected comprobanteExistente = '';
   protected edicion = { concepto: '', monto: '', vence: '' };
 
   protected readonly creando = signal(false);
@@ -244,6 +245,7 @@ export class BillingComponent {
     this.cobroCon = this.metodosPago().length > 0 ? String(this.metodosPago()[0].id) : 'efectivo';
     this.captura = null;
     this.motivoAnulacion = '';
+    this.comprobanteExistente = '';
     this.edicion = { concepto: cuenta.concepto, monto: String(cuenta.monto), vence: cuenta.vence };
   }
 
@@ -253,10 +255,11 @@ export class BillingComponent {
   }
 
   protected confirmarCobro(cuenta: CuentaCobrar): void {
+    const base: DatosPago = { ...this.pago, comprobante_numero: this.comprobanteExistente };
     const datos: DatosPago =
       this.cobroCon === 'efectivo'
-        ? { ...this.pago, metodo_pago_id: '', metodo: 'efectivo' }
-        : { ...this.pago, metodo_pago_id: this.cobroCon };
+        ? { ...base, metodo_pago_id: '', metodo: 'efectivo' }
+        : { ...base, metodo_pago_id: this.cobroCon };
     this.ocupado.set(`cuenta-${cuenta.id}`);
     this.errorAccion.set(null);
     this.api
