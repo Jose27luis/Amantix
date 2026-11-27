@@ -7,6 +7,7 @@ namespace App\Http\Resources;
 use App\Models\BillingInvoice;
 use App\Models\PaymentApplication;
 use App\Models\PaymentReport;
+use App\Models\Subscription;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -31,6 +32,17 @@ class PaymentReportResource extends JsonResource
                 'ruc' => $pago->empresa->ruc,
                 'telefono' => $pago->empresa->telefono,
             ] : null,
+            'sistemas' => $pago->relationLoaded('empresa') && $pago->empresa !== null && $pago->empresa->relationLoaded('suscripciones')
+                ? $pago->empresa->suscripciones
+                    ->filter(fn (Subscription $suscripcion): bool => $suscripcion->producto !== null)
+                    ->map(fn (Subscription $suscripcion): array => [
+                        'id' => $suscripcion->producto_id,
+                        'nombre' => $suscripcion->producto->nombre,
+                    ])
+                    ->unique('id')
+                    ->values()
+                    ->all()
+                : [],
             'deuda_empresa' => $deuda === null ? null : round((float) $deuda, 2),
             'monto' => (float) $pago->monto,
             'monto_reportado' => $pago->monto_reportado === null ? null : (float) $pago->monto_reportado,
