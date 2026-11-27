@@ -200,6 +200,10 @@ export class BillingApiService {
     if (datos.numero_operacion.trim() !== '') {
       cuerpo.append('numero_operacion', datos.numero_operacion.trim());
     }
+    const comprobante = (datos.comprobante_numero ?? '').trim().toUpperCase();
+    if (comprobante !== '') {
+      cuerpo.append('comprobante_numero', comprobante);
+    }
     if (datos.monto.trim() !== '') {
       cuerpo.append('monto', datos.monto.trim());
     }
