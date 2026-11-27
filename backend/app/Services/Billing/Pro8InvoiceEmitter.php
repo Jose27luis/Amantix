@@ -86,6 +86,29 @@ class Pro8InvoiceEmitter
         return $comprobante;
     }
 
+    public function vincular(PaymentReport $pago, string $numero): BillingInvoice
+    {
+        $pago->loadMissing('empresa');
+
+        $comprobante = BillingInvoice::query()->firstOrNew(['pago_id' => $pago->id]);
+
+        if ($comprobante->exists && $comprobante->estado === BillingInvoice::ESTADO_EMITIDO) {
+            return $comprobante;
+        }
+
+        $comprobante->fill([
+            'empresa_id' => $pago->empresa_id,
+            'tipo' => str_starts_with($numero, 'F') ? BillingInvoice::TIPO_FACTURA : BillingInvoice::TIPO_BOLETA,
+            'total' => $pago->monto,
+            'numero' => $numero,
+            'estado' => BillingInvoice::ESTADO_EMITIDO,
+            'error' => null,
+            'emitido_at' => now(),
+        ])->save();
+
+        return $comprobante;
+    }
+
     private function fallo(BillingInvoice $comprobante, string $mensaje): BillingInvoice
     {
         $comprobante->fill([
