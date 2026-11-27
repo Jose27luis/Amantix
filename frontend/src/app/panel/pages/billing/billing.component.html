@@ -35,6 +35,28 @@
         <span class="kpi-mini-sub">pagos aceptados</span>
       </div>
     </div>
+
+    @if (datos.sistemas.length > 0) {
+      <div class="sistemas" role="group" aria-label="Filtrar por sistema">
+        <button type="button" class="sistema sis-0" [class.activo]="sistema() === null" [attr.aria-pressed]="sistema() === null" (click)="elegirSistema(null)">
+          <span class="sistema-nombre">Todos los sistemas</span>
+          <strong class="sistema-clientes">{{ totalClientes(datos) }} <small>clientes en {{ datos.sistemas.length }} {{ datos.sistemas.length === 1 ? 'sistema' : 'sistemas' }}</small></strong>
+          <span class="sistema-linea">{{ formatoSoles(datos.por_cobrar) }} por cobrar</span>
+          <span class="sistema-linea" [class.atrasado]="datos.monto_vencido > 0">{{ formatoSoles(datos.monto_vencido) }} vencido</span>
+        </button>
+        @for (item of datos.sistemas; track item.id) {
+          <button type="button" [class]="'sistema ' + tonoSistema(item.id)" [class.activo]="sistema() === item.id" [attr.aria-pressed]="sistema() === item.id" (click)="elegirSistema(item.id)">
+            <span class="sistema-nombre">{{ item.nombre }}</span>
+            <strong class="sistema-clientes">{{ item.clientes }} <small>{{ item.clientes === 1 ? 'cliente' : 'clientes' }}</small></strong>
+            <span class="sistema-linea">{{ formatoSoles(item.por_cobrar) }} por cobrar · {{ item.deudores }} {{ item.deudores === 1 ? 'debe' : 'deben' }}</span>
+            <span class="sistema-linea" [class.atrasado]="item.morosos > 0">{{ formatoSoles(item.vencido) }} vencido · {{ item.morosos }} {{ item.morosos === 1 ? 'atrasado' : 'atrasados' }}</span>
+            @if (item.suspendidos > 0) {
+              <span class="sistema-linea">{{ item.suspendidos }} {{ item.suspendidos === 1 ? 'suspendido' : 'suspendidos' }}</span>
+            }
+          </button>
+        }
+      </div>
+    }
   }
 
   @if (aviso(); as mensaje) {
@@ -127,6 +149,12 @@
   @if (empresaId !== '') {
     <p class="muted">Mostrando un solo cliente. <a routerLink="/panel/billing" class="link">Ver todos</a></p>
   }
+  @if (sistema() !== null) {
+    <p class="muted">
+      Mostrando solo <span [class]="'chip-sis ' + tonoSistema(sistema())">{{ nombreSistema(sistema()) }}</span>
+      <button type="button" class="text-btn" (click)="elegirSistema(null)">Ver todos los sistemas</button>
+    </p>
+  }
 
   @if (pestana() === 'pagos') {
     <div class="card filters">
@@ -160,7 +188,12 @@
               </div>
               <div class="pago-datos">
                 <strong>{{ item.empresa?.razon_social ?? '—' }}</strong>
-                <span class="sub mono">{{ item.empresa?.ruc }}</span>
+                <span class="sub mono">
+                  {{ item.empresa?.ruc }}
+                  @for (s of item.sistemas; track s.id) {
+                    <span [class]="'chip-sis ' + tonoSistema(s.id)">{{ s.nombre }}</span>
+                  }
+                </span>
                 <dl class="pago-detalle">
                   <div><dt>Reportó</dt><dd class="mono">{{ formatoSoles(item.monto) }}</dd></div>
                   <div><dt>Debe hoy</dt><dd class="mono" [class.alerta-monto]="item.monto > (item.deuda_empresa ?? 0) + 0.001">{{ formatoSoles(item.deuda_empresa ?? 0) }}</dd></div>
@@ -197,7 +230,12 @@
           } @else {
             <article class="pago-fila">
               <div class="pago-fila-principal">
-                <strong>{{ item.empresa?.razon_social ?? '—' }}</strong>
+                <strong>
+                  {{ item.empresa?.razon_social ?? '—' }}
+                  @for (s of item.sistemas; track s.id) {
+                    <span [class]="'chip-sis ' + tonoSistema(s.id)">{{ s.nombre }}</span>
+                  }
+                </strong>
                 <span class="sub">
                   {{ item.metodo_nombre ?? etiquetaMetodo(item.metodo) }} · {{ item.numero_operacion ?? 'sin número' }} · pagó el {{ fechaCorta(item.fecha_pago) }}
                 </span>
@@ -353,6 +391,7 @@
           <thead>
             <tr>
               <th>Cliente</th>
+              <th>Sistema</th>
               <th>Concepto</th>
               <th class="num">Monto</th>
               <th class="num">Pagado</th>
@@ -371,11 +410,18 @@
                     <span class="sub mono">{{ cuenta.empresa.ruc }}</span>
                   }
                 </td>
+                <td>
+                  @if (cuenta.producto) {
+                    <span [class]="'chip-sis ' + tonoSistema(cuenta.producto_id)">{{ cuenta.producto }}</span>
+                    @if (cuenta.cuenta_externa) {
+                      <span class="sub mono">{{ cuenta.cuenta_externa }}</span>
+                    }
+                  } @else {
+                    <span class="muted">Venta suelta</span>
+                  }
+                </td>
                 <td class="concepto">
                   {{ cuenta.concepto }}
-                  @if (cuenta.producto) {
-                    <span class="sub">{{ cuenta.producto }}</span>
-                  }
                   @if (cuenta.motivo_anulacion) {
                     <span class="sub">Anulada: {{ cuenta.motivo_anulacion }}</span>
                   }
@@ -411,7 +457,7 @@
               </tr>
             } @empty {
               <tr>
-                <td colspan="8" class="empty">No hay cuentas con estos filtros.</td>
+                <td colspan="9" class="empty">No hay cuentas con estos filtros.</td>
               </tr>
             }
           </tbody>
