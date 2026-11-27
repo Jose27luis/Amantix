@@ -195,11 +195,30 @@ class BillingService
     {
         $pago = $this->reportar($empresa, $datos, $captura, $administrador, PaymentReport::ORIGEN_ADMINISTRADOR, null, $preferida);
 
-        return $pago->estado === PaymentReportStatus::EnRevision ? $this->aceptar($pago, $administrador) : $pago;
+        return $pago->estado === PaymentReportStatus::EnRevision
+            ? $this->aceptar($pago, $administrador, $this->comprobanteExistente($datos))
+            : $pago;
     }
 
-    public function aceptar(PaymentReport $pago, User $administrador, array $ajustes = []): PaymentReport
+    public function confirmarDesdeSistema(Company $empresa, array $datos, Integration $integracion): PaymentReport
     {
+        $pago = $this->reportar($empresa, $datos, null, null, PaymentReport::ORIGEN_SISTEMA, $integracion);
+
+        return $pago->estado === PaymentReportStatus::EnRevision
+            ? $this->aceptar($pago, null, $this->comprobanteExistente($datos))
+            : $pago;
+    }
+
+    public function aceptar(PaymentReport $pago, ?User $administrador, array $ajustes = []): PaymentReport
+    {
+        $numeroComprobante = $this->texto($ajustes['comprobante_numero'] ?? null);
+
+        if ($numeroComprobante !== null && BillingInvoice::query()->where('numero', $numeroComprobante)->exists()) {
+            throw ValidationException::withMessages([
+                'comprobante_numero' => 'El comprobante '.$numeroComprobante.' ya está enlazado a otro pago.',
+            ]);
+        }
+
         try {
             $aceptado = DB::transaction(fn (): PaymentReport => $this->aplicar($pago->id, $administrador, $ajustes));
         } catch (UniqueConstraintViolationException) {
@@ -209,11 +228,23 @@ class BillingService
         $this->auditoria->registrar($administrador, 'pago_aceptado', $aceptado, [
             'monto' => (float) $aceptado->monto,
             'cuentas' => $aceptado->aplicaciones->pluck('cuenta_id')->all(),
+            ...($numeroComprobante === null ? [] : ['comprobante_enlazado' => $numeroComprobante]),
         ]);
 
-        $this->emisor->emitir($aceptado);
+        if ($numeroComprobante === null) {
+            $this->emisor->emitir($aceptado);
+        } else {
+            $this->emisor->vincular($aceptado, $numeroComprobante);
+        }
 
         return $aceptado->refresh();
+    }
+
+    private function comprobanteExistente(array $datos): array
+    {
+        $numero = $this->texto($datos['comprobante_numero'] ?? null);
+
+        return $numero === null ? [] : ['comprobante_numero' => $numero];
     }
 
     public function rechazar(PaymentReport $pago, string $motivo, User $administrador): PaymentReport
@@ -252,7 +283,7 @@ class BillingService
         return $comprobante;
     }
 
-    private function aplicar(int $pagoId, User $administrador, array $ajustes): PaymentReport
+    private function aplicar(int $pagoId, ?User $administrador, array $ajustes): PaymentReport
     {
         $pago = PaymentReport::query()->with('metodoPago')->lockForUpdate()->findOrFail($pagoId);
 
@@ -300,7 +331,7 @@ class BillingService
             'numero_operacion' => $numero,
             'operacion_activa' => $this->operacionActiva($pago->metodoPago, $pago->metodo, $numero),
             'estado' => PaymentReportStatus::Aceptado,
-            'revisado_por' => $administrador->id,
+            'revisado_por' => $administrador?->id,
             'revisado_at' => now(),
         ])->save();
 
