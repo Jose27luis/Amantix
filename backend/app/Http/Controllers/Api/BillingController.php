@@ -20,6 +20,7 @@ use App\Models\PaymentReport;
 use App\Models\Receivable;
 use App\Models\User;
 use App\Services\Billing\BillingService;
+use App\Services\Billing\SystemBreakdown;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
@@ -31,9 +32,9 @@ use Illuminate\Validation\Rule;
 class BillingController extends Controller
 {
     private const RELACIONES_CUENTA = ['empresa', 'suscripcion.producto', 'aplicaciones.pago.comprobante'];
-    private const RELACIONES_PAGO = ['empresa', 'cuenta', 'metodoPago', 'reportadoPor', 'revisadoPor', 'aplicaciones.cuenta', 'comprobante'];
+    private const RELACIONES_PAGO = ['empresa.suscripciones.producto', 'cuenta', 'metodoPago', 'reportadoPor', 'revisadoPor', 'aplicaciones.cuenta', 'comprobante'];
 
-    public function resumen(): JsonResponse
+    public function resumen(SystemBreakdown $sistemas): JsonResponse
     {
         $porCobrar = Receivable::query()->whereIn('estado', ReceivableStatus::cobrables());
         $vencidas = (clone $porCobrar)->whereDate('vence', '<', today());
@@ -48,6 +49,7 @@ class BillingController extends Controller
                 ->where('estado', PaymentReportStatus::Aceptado)
                 ->where('revisado_at', '>=', now()->startOfMonth())
                 ->sum('monto'), 2),
+            'sistemas' => $sistemas->resumen(),
         ]);
     }
 
@@ -58,6 +60,10 @@ class BillingController extends Controller
         $consulta = Receivable::query()
             ->with(self::RELACIONES_CUENTA)
             ->when($filtros['empresa_id'] ?? null, fn (Builder $q, int|string $id) => $q->where('empresa_id', (int) $id))
+            ->when($filtros['producto_id'] ?? null, fn (Builder $q, int|string $id) => $q->whereHas(
+                'suscripcion',
+                fn (Builder $s) => $s->where('producto_id', (int) $id),
+            ))
             ->when($filtros['buscar'] ?? null, function (Builder $q, string $texto): void {
                 $q->where(function (Builder $sub) use ($texto): void {
                     $sub->where('concepto', 'like', "%{$texto}%")
@@ -119,6 +125,7 @@ class BillingController extends Controller
         $filtros = $request->validate([
             'estado' => ['nullable', Rule::enum(PaymentReportStatus::class)],
             'empresa_id' => ['nullable', 'integer'],
+            'producto_id' => ['nullable', 'integer', 'exists:productos,id'],
             'buscar' => ['nullable', 'string', 'max:120'],
         ]);
 
@@ -128,6 +135,10 @@ class BillingController extends Controller
             ->with(self::RELACIONES_PAGO)
             ->where('estado', $estado)
             ->when($filtros['empresa_id'] ?? null, fn (Builder $q, int|string $id) => $q->where('empresa_id', (int) $id))
+            ->when($filtros['producto_id'] ?? null, fn (Builder $q, int|string $id) => $q->whereHas(
+                'empresa.suscripciones',
+                fn (Builder $s) => $s->where('producto_id', (int) $id),
+            ))
             ->when($filtros['buscar'] ?? null, fn (Builder $q, string $texto) => $q->where(fn (Builder $sub) => $sub
                 ->where('numero_operacion', 'like', "%{$texto}%")
                 ->orWhereHas('empresa', fn (Builder $e) => $e->where('razon_social', 'like', "%{$texto}%")->orWhere('ruc', 'like', "{$texto}%"))))
