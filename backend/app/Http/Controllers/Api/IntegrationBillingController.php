@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\AuthenticateIntegration;
+use App\Http\Requests\ConfirmCollectionRequest;
 use App\Http\Requests\ReportPaymentRequest;
 use App\Models\Integration;
 use App\Models\PaymentReport;
@@ -46,6 +47,40 @@ class IntegrationBillingController extends Controller
             : null;
 
         return $this->reportar($request, $cuenta, $preferida, $estado, $servicio);
+    }
+
+    public function confirmarCobro(
+        ConfirmCollectionRequest $request,
+        string $cuenta,
+        IntegrationStatement $estado,
+        BillingService $servicio,
+    ): JsonResponse {
+        $integracion = $this->integracion($request);
+        abort_unless($integracion->confirma_cobros, 403, 'Esta integración no puede confirmar cobros.');
+
+        $suscripcion = $estado->suscripcion($integracion, $cuenta);
+        abort_if($suscripcion === null, 404, 'El cliente no está vinculado a la cobranza.');
+
+        $clave = $request->header('Idempotency-Key');
+        abort_unless(is_string($clave) && trim($clave) !== '', 422, 'Falta la clave de idempotencia.');
+
+        $pago = $servicio->confirmarDesdeSistema(
+            $suscripcion->empresa,
+            [...$request->validated(), 'clave_idempotencia' => mb_substr('i'.$integracion->id.':'.trim($clave), 0, 80)],
+            $integracion,
+        );
+
+        $comprobante = $pago->comprobante()->first();
+
+        return response()->json([
+            'pago_id' => $pago->id,
+            'estado' => $pago->estado->value,
+            'monto' => (float) $pago->monto,
+            'comprobante' => $comprobante === null ? null : [
+                'numero' => $comprobante->numero,
+                'estado' => $comprobante->estado,
+            ],
+        ], 201);
     }
 
     private function reportar(
