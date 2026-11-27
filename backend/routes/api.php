@@ -49,6 +49,7 @@ Route::get('payment-accounts/{paymentAccount}/qr', [PaymentAccountController::cl
 Route::prefix('integration/v1')->middleware(['integration', 'throttle:240,1'])->group(function (): void {
     Route::get('accounts/{cuenta}/billing', [IntegrationBillingController::class, 'show'])->where('cuenta', '[A-Za-z0-9._-]+');
     Route::post('accounts/{cuenta}/payments', [IntegrationBillingController::class, 'reportarPago'])->where('cuenta', '[A-Za-z0-9._-]+');
+    Route::post('accounts/{cuenta}/collections', [IntegrationBillingController::class, 'confirmarCobro'])->where('cuenta', '[A-Za-z0-9._-]+');
     Route::post('accounts/{cuenta}/receivables/{receivable}/payments', [IntegrationBillingController::class, 'reportarCuenta'])->where('cuenta', '[A-Za-z0-9._-]+');
 });
 
