@@ -302,9 +302,14 @@
               <label for="cobro-captura">Captura (opcional)</label>
               <input id="cobro-captura" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" (change)="elegirCaptura($event)" />
             </div>
+            <div class="field full">
+              <label for="cobro-comprobante">Comprobante ya emitido (opcional)</label>
+              <input id="cobro-comprobante" type="text" name="comprobanteExistente" maxlength="13" [(ngModel)]="comprobanteExistente" />
+              <span class="field-help">Si ya lo facturaste a mano en pro8, escribe su número (por ejemplo F001-107) y no se emite otro.</span>
+            </div>
           </div>
           <div class="form-actions spaced">
-            <button type="button" class="btn btn-primary btn-sm" [disabled]="ocupado() === 'cuenta-' + activa.cuenta.id" (click)="confirmarCobro(activa.cuenta)">{{ ocupado() === 'cuenta-' + activa.cuenta.id ? 'Aplicando…' : 'Registrar y facturar' }}</button>
+            <button type="button" class="btn btn-primary btn-sm" [disabled]="ocupado() === 'cuenta-' + activa.cuenta.id" (click)="confirmarCobro(activa.cuenta)">{{ ocupado() === 'cuenta-' + activa.cuenta.id ? 'Aplicando…' : (comprobanteExistente.trim() === '' ? 'Registrar y facturar' : 'Registrar sin facturar') }}</button>
           </div>
         } @else if (activa.tipo === 'editar') {
           <div class="form-grid spaced">
