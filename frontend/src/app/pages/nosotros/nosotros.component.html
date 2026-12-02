@@ -1,13 +1,35 @@
 <section class="page-head">
   <div class="container">
+    <nav class="crumbs" aria-label="Ruta">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Nosotros</span>
+    </nav>
     <span class="eyebrow">Nosotros · desde 2026</span>
     <h1 class="page-title">Una casa de software peruana que se toma en serio tu dinero.</h1>
     <p class="page-lead">
       Nacimos en Puerto Maldonado en 2026 con una idea simple: los negocios merecen sistemas que cuadren, cumplan
       con SUNAT y no fallen cuando hay dinero de por medio.
     </p>
+    <div class="head-actions">
+      <a routerLink="/contacto" class="btn btn-primary">Solicitar demo</a>
+      <a routerLink="/productos" class="btn btn-ghost-light">Ver productos</a>
+    </div>
   </div>
 </section>
+
+<nav class="toc" aria-label="En esta página">
+  <div class="container toc-inner">
+    <span class="toc-label">En esta página</span>
+    <ul class="toc-list">
+      @for (seccion of secciones; track seccion.id) {
+        <li>
+          <a routerLink="/nosotros" [fragment]="seccion.id" class="toc-link">{{ seccion.nombre }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>
 
 <section class="facts">
   <div class="container facts-grid">
@@ -20,26 +42,68 @@
   </div>
 </section>
 
-<section class="story">
+<section class="story anchor" id="quienes-somos">
   <div class="container story-grid">
     <div class="story-block reveal reveal-left">
       <span class="eyebrow">Misión</span>
       <p>
-        Construir software empresarial confiable que cualquier negocio del Perú pueda facturar, operar y controlar —
+        Construir software empresarial confiable que cualquier negocio del Perú pueda facturar, operar y controlar,
         con seguridad por diseño y precisión en cada sistema.
       </p>
     </div>
     <div class="story-block reveal reveal-right">
-      <span class="eyebrow">Cómo trabajamos</span>
+      <span class="eyebrow">Por qué Amantix</span>
       <p>
-        Acompañamos cada implementación de principio a fin: configuración inicial, migración de tus datos,
-        capacitación de tu equipo y soporte cercano. No te dejamos solo después de la venta.
+        El nombre viene de la mantis religiosa: quieta, precisa y sin margen de error. Así queremos que funcionen
+        nuestros sistemas cuando manejan tus ventas, tu caja y tus comprobantes.
       </p>
     </div>
   </div>
 </section>
 
-<section class="values">
+<section class="catalog anchor" id="que-hacemos">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Qué hacemos · {{ products.length }} sistemas</span>
+        <h2 class="section-title">Elige el sistema para tu negocio</h2>
+      </div>
+      <a routerLink="/productos" class="section-link">Ver todos los productos →</a>
+    </div>
+    <div class="catalog-grid">
+      @for (product of products; track product.slug) {
+        <a [routerLink]="['/productos', product.slug]" class="credential reveal" [style.transition-delay.ms]="$index * 80">
+          <span class="credential-code">{{ product.code }}</span>
+          <h3 class="credential-name">{{ product.name }}</h3>
+          <p class="credential-desc">{{ product.shortDescription }}</p>
+          <span class="credential-link">Conocer el sistema →</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="process anchor" id="como-trabajamos">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Cómo trabajamos · {{ pasos.length }} pasos</span>
+        <h2 class="section-title">No te dejamos solo después de la venta</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      @for (paso of pasos; track paso.titulo) {
+        <li class="step reveal" [style.transition-delay.ms]="$index * 80">
+          <span class="step-number">{{ paso.numero }}</span>
+          <h3 class="step-title">{{ paso.titulo }}</h3>
+          <p class="step-desc">{{ paso.descripcion }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="values anchor" id="valores">
   <div class="container">
     <span class="eyebrow">Valores</span>
     <div class="values-grid">
@@ -55,15 +119,19 @@
 
 <app-site-gallery ubicacion="nosotros" titulo="Nuestro equipo y nuestro trabajo" />
 
-<section class="where">
+<section class="where anchor" id="contacto">
   <div class="container where-inner reveal">
     <div>
       <span class="eyebrow">Dónde estamos</span>
       <h2 class="where-title">Puerto Maldonado, Perú</h2>
       <p class="where-desc">
-        Operamos para todo el país. Escríbenos por WhatsApp o correo y te respondemos el mismo día.
+        Atendemos a negocios de todo el país. Escríbenos por WhatsApp o pide una demo y te respondemos el mismo día.
       </p>
     </div>
-    <a routerLink="/contacto" class="btn btn-primary">Contáctanos</a>
+    <div class="where-actions">
+      <a routerLink="/contacto" class="btn btn-primary">Solicitar demo</a>
+      <a [href]="whatsapp" target="_blank" rel="noopener" class="btn btn-ghost">Escribir por WhatsApp</a>
+      <a routerLink="/planes" class="where-link">Ver planes y precios →</a>
+    </div>
   </div>
 </section>

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
 import { SiteGalleryComponent } from '../../components/site-gallery/site-gallery.component';
+import { PRODUCTS } from '../../data/products';
 
 interface Value {
   readonly title: string;
@@ -11,6 +12,17 @@ interface Value {
 interface Fact {
   readonly label: string;
   readonly value: string;
+}
+
+interface Seccion {
+  readonly id: string;
+  readonly nombre: string;
+}
+
+interface Paso {
+  readonly numero: string;
+  readonly titulo: string;
+  readonly descripcion: string;
 }
 
 @Component({
@@ -31,6 +43,41 @@ export class NosotrosComponent {
     });
   }
 
+  protected readonly products = PRODUCTS;
+
+  protected readonly whatsapp = 'https://wa.me/51931110735';
+
+  protected readonly secciones: readonly Seccion[] = [
+    { id: 'quienes-somos', nombre: 'Quiénes somos' },
+    { id: 'que-hacemos', nombre: 'Qué hacemos' },
+    { id: 'como-trabajamos', nombre: 'Cómo trabajamos' },
+    { id: 'valores', nombre: 'Valores' },
+    { id: 'contacto', nombre: 'Contacto' },
+  ];
+
+  protected readonly pasos: readonly Paso[] = [
+    {
+      numero: '01',
+      titulo: 'Demo',
+      descripcion: 'Te mostramos el sistema con datos de ejemplo y resolvemos tus dudas, sin compromiso.',
+    },
+    {
+      numero: '02',
+      titulo: 'Configuración',
+      descripcion: 'Dejamos lista tu empresa: RUC, series, productos y usuarios. Si vienes de otro sistema, migramos tus datos.',
+    },
+    {
+      numero: '03',
+      titulo: 'Capacitación',
+      descripcion: 'Enseñamos a tu equipo a usarlo en su día a día, hasta que lo maneje solo.',
+    },
+    {
+      numero: '04',
+      titulo: 'Soporte',
+      descripcion: 'Te atendemos por WhatsApp y tickets cuando lo necesites, en tu idioma.',
+    },
+  ];
+
   protected readonly values: readonly Value[] = [
     { title: 'Precisión', description: 'Si maneja dinero o impuestos, tiene que cuadrar siempre.' },
     { title: 'Seguridad', description: 'Aislamiento por empresa, cifrado y trazabilidad por defecto.' },
@@ -39,8 +86,8 @@ export class NosotrosComponent {
 
   protected readonly facts: readonly Fact[] = [
     { label: 'Fundación', value: '2026' },
-    { label: 'Sistemas', value: '03' },
+    { label: 'Sistemas', value: String(PRODUCTS.length).padStart(2, '0') },
     { label: 'Sede', value: 'Pto. Maldonado' },
-    { label: 'Conexión', value: 'SUNAT' },
+    { label: 'Respaldo', value: 'Válido ante SUNAT' },
   ];
 }
