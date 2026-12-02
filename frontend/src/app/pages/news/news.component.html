@@ -85,7 +85,7 @@
               }
               <app-news-card [noticia]="noticia" [style.animation-delay.ms]="(i % 8) * 60" class="grid-item" />
             }
-            @if (resto().length <= posicionSiguenos || actual.meta.current_page > 1) {
+            @if (actual.meta.current_page === 1 ? resto().length <= posicionSiguenos : resto().length % 3 !== 0) {
               <app-social-follow variante="tarjeta" class="grid-follow" />
             }
           </div>
