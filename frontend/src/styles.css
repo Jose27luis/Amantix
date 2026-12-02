@@ -306,12 +306,12 @@ a { color: inherit; text-decoration: none; }
   margin-left: -9px;
 }
 
-.vb-head {
+.vb-lead {
   position: relative;
   padding-left: 30px;
 }
 
-.vb-head > .vb-joint {
+.vb-lead > .vb-joint {
   top: 3px;
   left: 0;
 }
