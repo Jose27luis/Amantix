@@ -15,10 +15,16 @@ class News extends Model
 
     protected $fillable = [
         'usuario_id',
+        'fuente',
+        'fuente_id',
+        'fuente_url',
+        'fuente_imagen',
+        'fuente_actualizada_en',
         'slug',
         'titulo',
         'resumen',
         'contenido',
+        'contenido_html',
         'imagen',
         'imagen_ancho',
         'imagen_alto',
@@ -33,7 +39,13 @@ class News extends Model
             'imagen_ancho' => 'integer',
             'imagen_alto' => 'integer',
             'publicada_en' => 'datetime',
+            'fuente_actualizada_en' => 'datetime',
         ];
+    }
+
+    public function esExterna(): bool
+    {
+        return $this->fuente !== null;
     }
 
     public function autor(): BelongsTo
