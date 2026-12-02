@@ -5,6 +5,7 @@ import { SeoService } from '../../core/seo.service';
 import { LocalSolutionsComponent } from '../../components/local-solutions/local-solutions.component';
 import { SiteGalleryComponent } from '../../components/site-gallery/site-gallery.component';
 import { LiveStatsComponent } from '../../components/live-stats/live-stats.component';
+import { CurvedSpineDirective } from '../../core/curved-spine.directive';
 
 interface Pillar {
   readonly code: string;
@@ -21,7 +22,7 @@ interface SecurityControl {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, LocalSolutionsComponent, SiteGalleryComponent, LiveStatsComponent],
+  imports: [RouterLink, LocalSolutionsComponent, SiteGalleryComponent, LiveStatsComponent, CurvedSpineDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',

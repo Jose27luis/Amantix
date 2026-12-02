@@ -209,6 +209,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
+  margin-top: 72px;
 }
 
 .credential {
@@ -217,6 +218,38 @@
   border-radius: 8px;
   padding: 24px;
   transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.credential.on,
+.pillar.on,
+.control.on {
+  border-color: rgba(176, 137, 79, 0.6);
+}
+
+.credential.on .credential-code,
+.pillar.on .pillar-code {
+  color: var(--brass-dark);
+}
+
+.pillars,
+.controls {
+  margin-top: 72px;
+}
+
+.security .controls {
+  margin-top: 64px;
+  row-gap: 64px;
+}
+
+.cta-inner {
+  position: relative;
+  padding-top: 36px;
+}
+
+.cta-joint {
+  top: 0;
+  left: 50%;
+  margin-left: -9px;
 }
 
 .credential:hover {
@@ -403,6 +436,12 @@
   .controls,
   .security-grid {
     grid-template-columns: 1fr;
+  }
+  .cards,
+  .pillars,
+  .controls {
+    margin-top: 40px;
+    row-gap: 40px;
   }
   .trust-bar {
     transform: none;

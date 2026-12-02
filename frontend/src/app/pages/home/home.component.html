@@ -1,119 +1,135 @@
-<section class="hero">
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <span class="eyebrow">CONECTADO A SUNAT · SOFTWARE EMPRESARIAL</span>
-      <h1 class="hero-title">Software que tu negocio puede facturar, operar y controlar.</h1>
-      <p class="hero-sub">
-        Facturación SUNAT, restaurante y agente bancario en una sola casa de software. Sistemas multi-tenant que
-        manejan tu dinero y tus impuestos con precisión.
-      </p>
+<div appCurvedSpine>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy vb-head">
+        <span class="vb-joint" aria-hidden="true"></span>
+        <span class="eyebrow">CONECTADO A SUNAT · SOFTWARE EMPRESARIAL</span>
+        <h1 class="hero-title">Software que tu negocio puede facturar, operar y controlar.</h1>
+        <p class="hero-sub">
+          Facturación SUNAT, restaurante y agente bancario en una sola casa de software. Sistemas multi-tenant que
+          manejan tu dinero y tus impuestos con precisión.
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/contacto" class="btn btn-primary">Solicitar demo</a>
+          <a routerLink="/productos" class="btn btn-ghost-light">Ver productos</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-frame">
+          <div class="visual-inner">
+            <img src="/amantix-marca.png" alt="Mantis robótica, identidad de Amantix" class="brand-render" width="1200" height="670" />
+          </div>
+          <span class="frame-tag">UNIDAD MANTIS · REF. AMX-01</span>
+          <span class="render-badge">VÁLIDO ANTE SUNAT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container trust-bar">
+      @for (badge of badges; track badge) {
+        <span class="trust-badge"><span class="trust-dot"></span>{{ badge }}</span>
+      }
+    </div>
+  </section>
+
+  <app-live-stats />
+
+  <section class="catalog">
+    <div class="container">
+      <header class="vb-head">
+        <span class="vb-joint" aria-hidden="true"></span>
+        <span class="eyebrow reveal">El catálogo · Tres sistemas</span>
+        <h2 class="section-title reveal">Cada sistema, una credencial de confianza.</h2>
+        <p class="section-lead reveal">
+          Tres productos en producción, hoy. Aislados por empresa, conectados a SUNAT y listos para operar.
+        </p>
+      </header>
+
+      <div class="cards">
+        @for (product of products; track product.slug) {
+          <article class="credential vb-pintable reveal reveal-scale" [style.transition-delay.ms]="$index * 80">
+            <span class="vb-paint" aria-hidden="true"></span>
+            <span class="vb-joint vb-joint-top" aria-hidden="true"></span>
+            <header class="credential-head">
+              <span class="credential-code">{{ product.code }}</span>
+            </header>
+            <h3 class="credential-name">{{ product.name }}</h3>
+            <p class="credential-desc">{{ product.shortDescription }}</p>
+            <div class="credential-media">
+              <img [src]="product.image" [alt]="product.name" width="900" height="491" loading="lazy" />
+            </div>
+            <a [routerLink]="['/productos', product.slug]" class="credential-link">Ver producto →</a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container">
+      <header class="vb-head">
+        <span class="vb-joint" aria-hidden="true"></span>
+        <span class="eyebrow reveal">Por qué Amantix</span>
+        <h2 class="section-title reveal">Una sola casa de software, una sola disciplina.</h2>
+        <p class="section-lead reveal">
+          Una sola casa de software detrás de cada producto: la misma disciplina, los mismos estándares y el mismo
+          soporte. Reutilizamos lo aprendido para que tu sistema sea robusto desde el primer día.
+        </p>
+      </header>
+
+      <div class="pillars">
+        @for (pillar of pillars; track pillar.code) {
+          <div class="pillar vb-pintable reveal" [style.transition-delay.ms]="$index * 80">
+            <span class="vb-paint" aria-hidden="true"></span>
+            <span class="vb-joint vb-joint-top" aria-hidden="true"></span>
+            <span class="pillar-code">{{ pillar.code }}</span>
+            <h3 class="pillar-title">{{ pillar.title }}</h3>
+            <p class="pillar-desc">{{ pillar.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="security">
+    <div class="container security-grid">
+      <div class="security-copy vb-head reveal reveal-left">
+        <span class="vb-joint" aria-hidden="true"></span>
+        <span class="eyebrow">Seguridad por diseño</span>
+        <h2 class="security-title">Protegemos tu información desde el primer día.</h2>
+        <p class="security-lead">
+          Manejamos facturación, caja e impuestos. Eso exige disciplina: pedimos solo los datos necesarios, los
+          enviamos cifrados y dejamos trazabilidad de cada operación.
+        </p>
+      </div>
+      <div class="controls">
+        @for (control of controls; track control.tag) {
+          <div class="control vb-pintable reveal" [style.transition-delay.ms]="$index * 80">
+            <span class="vb-paint" aria-hidden="true"></span>
+            <span class="vb-joint vb-joint-top" aria-hidden="true"></span>
+            <span class="control-tag">{{ control.tag }}</span>
+            <h3 class="control-title">{{ control.title }}</h3>
+            <p class="control-desc">{{ control.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-local-solutions [vertebras]="true" />
+
+  <app-site-gallery ubicacion="inicio" titulo="Amantix en el día a día" />
+
+  <section class="cta-band">
+    <div class="container cta-inner reveal">
+      <span class="vb-joint cta-joint" aria-hidden="true"></span>
+      <span class="eyebrow">CONECTADO A SUNAT · HTTPS</span>
+      <h2 class="cta-title">¿Listo para operar con software que cuadra?</h2>
       <div class="hero-actions">
         <a routerLink="/contacto" class="btn btn-primary">Solicitar demo</a>
-        <a routerLink="/productos" class="btn btn-ghost-light">Ver productos</a>
+        <a routerLink="/planes" class="btn btn-ghost-light">Ver planes</a>
       </div>
     </div>
-
-    <div class="hero-visual">
-      <div class="visual-frame">
-        <div class="visual-inner">
-          <img src="/amantix-marca.png" alt="Mantis robótica, identidad de Amantix" class="brand-render" width="1200" height="670" />
-        </div>
-        <span class="frame-tag">UNIDAD MANTIS · REF. AMX-01</span>
-        <span class="render-badge">VÁLIDO ANTE SUNAT</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="container trust-bar">
-    @for (badge of badges; track badge) {
-      <span class="trust-badge"><span class="trust-dot"></span>{{ badge }}</span>
-    }
-  </div>
-</section>
-
-<app-live-stats />
-
-<section class="catalog">
-  <div class="container">
-    <span class="eyebrow reveal">El catálogo · Tres sistemas</span>
-    <h2 class="section-title reveal">Cada sistema, una credencial de confianza.</h2>
-    <p class="section-lead reveal">
-      Tres productos en producción, hoy. Aislados por empresa, conectados a SUNAT y listos para operar.
-    </p>
-
-    <div class="cards">
-      @for (product of products; track product.slug) {
-        <article class="credential reveal reveal-scale" [style.transition-delay.ms]="$index * 80">
-          <header class="credential-head">
-            <span class="credential-code">{{ product.code }}</span>
-            <span class="credential-sys">sys · {{ product.systemRef }}</span>
-          </header>
-          <h3 class="credential-name">{{ product.name }}</h3>
-          <p class="credential-desc">{{ product.shortDescription }}</p>
-          <div class="credential-media">
-            <img [src]="product.image" [alt]="product.name" width="900" height="491" loading="lazy" />
-          </div>
-          <a [routerLink]="['/productos', product.slug]" class="credential-link">Ver producto →</a>
-        </article>
-      }
-    </div>
-  </div>
-</section>
-
-<section class="why">
-  <div class="container">
-    <span class="eyebrow reveal">Por qué Amantix</span>
-    <h2 class="section-title reveal">Una sola casa de software, una sola disciplina.</h2>
-    <p class="section-lead reveal">
-      Una sola casa de software detrás de cada producto: la misma disciplina, los mismos estándares y el mismo
-      soporte. Reutilizamos lo aprendido para que tu sistema sea robusto desde el primer día.
-    </p>
-
-    <div class="pillars">
-      @for (pillar of pillars; track pillar.code) {
-        <div class="pillar reveal" [style.transition-delay.ms]="$index * 80">
-          <span class="pillar-code">{{ pillar.code }}</span>
-          <h3 class="pillar-title">{{ pillar.title }}</h3>
-          <p class="pillar-desc">{{ pillar.description }}</p>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<section class="security">
-  <div class="container security-grid">
-    <div class="security-copy reveal reveal-left">
-      <span class="eyebrow">Seguridad por diseño</span>
-      <h2 class="security-title">Protegemos tu información desde el primer día.</h2>
-      <p class="security-lead">
-        Manejamos facturación, caja e impuestos. Eso exige disciplina: pedimos solo los datos necesarios, los
-        enviamos cifrados y dejamos trazabilidad de cada operación.
-      </p>
-    </div>
-    <div class="controls">
-      @for (control of controls; track control.tag) {
-        <div class="control reveal" [style.transition-delay.ms]="$index * 80">
-          <span class="control-tag">{{ control.tag }}</span>
-          <h3 class="control-title">{{ control.title }}</h3>
-          <p class="control-desc">{{ control.description }}</p>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<app-local-solutions />
-
-<app-site-gallery ubicacion="inicio" titulo="Amantix en el día a día" />
-
-<section class="cta-band">
-  <div class="container cta-inner reveal">
-    <span class="eyebrow">CONECTADO A SUNAT · HTTPS</span>
-    <h2 class="cta-title">¿Listo para operar con software que cuadra?</h2>
-    <div class="hero-actions">
-      <a routerLink="/contacto" class="btn btn-primary">Solicitar demo</a>
-      <a routerLink="/planes" class="btn btn-ghost-light">Ver planes</a>
-    </div>
-  </div>
-</section>
+  </section>
+</div>
