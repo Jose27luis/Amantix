@@ -54,11 +54,7 @@
   margin: 0;
 }
 
-.list {
-  padding: 72px 0 96px;
-}
-
-.list-inner {
+.spine-page {
   position: relative;
 }
 
@@ -70,6 +66,20 @@
   overflow: visible;
   pointer-events: none;
   z-index: 0;
+}
+
+.page-head-copy {
+  position: relative;
+  padding-left: 30px;
+}
+
+.head-joint {
+  top: 3px;
+  left: 0;
+}
+
+.list {
+  padding: 72px 0 96px;
 }
 
 .spine-track,
@@ -96,12 +106,8 @@
   stroke: var(--brass);
   stroke-width: 4;
   stroke-dasharray: var(--largo, 0px) var(--largo, 0px);
-  stroke-dashoffset: var(--largo, 0px);
-  transition: stroke-dashoffset var(--duracion, 2s) linear;
-}
-
-.conectado .spine-fill {
-  stroke-dashoffset: 0;
+  stroke-dashoffset: calc(var(--largo, 0px) - var(--dibujado, 0px));
+  transition: stroke-dashoffset var(--duracion, 0s) linear;
 }
 
 .list-head {
@@ -116,32 +122,6 @@
   font-size: clamp(1.6rem, 3vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-}
-
-.joint {
-  position: absolute;
-  z-index: 2;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--line-2);
-  border-radius: 3px;
-  background: var(--cloud);
-  transform: rotate(45deg) scale(0.8);
-  transition:
-    background 0.3s ease var(--d, 0s),
-    border-color 0.3s ease var(--d, 0s),
-    transform 0.55s cubic-bezier(0.34, 1.8, 0.64, 1) var(--d, 0s);
-}
-
-.joint.on {
-  background: var(--brass);
-  border-color: var(--brass);
-  transform: rotate(45deg) scale(1);
-}
-
-.joint-start {
-  top: 3px;
-  left: 0;
 }
 
 .cards {
@@ -169,7 +149,7 @@
     transform 0.2s ease;
 }
 
-.credential .joint {
+.credential-joint {
   top: -10px;
   left: 50%;
   margin-left: -9px;
@@ -247,7 +227,7 @@
     margin-bottom: 40px;
   }
 
-  .credential .joint {
+  .credential-joint {
     top: 26px;
     left: -10px;
     margin-left: 0;

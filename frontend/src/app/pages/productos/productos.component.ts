@@ -17,7 +17,11 @@ interface Punto {
   readonly y: number;
 }
 
-const DURACION = 2.2;
+const VELOCIDAD = 900;
+const DURACION_MAXIMA = 2.4;
+const LINEA = 0.7;
+const ARCO = 90;
+const ONDA = 70;
 
 @Component({
   selector: 'app-productos',
@@ -60,7 +64,7 @@ export class ProductosComponent {
 
 function conectarVertebras(anfitrion: HTMLElement, destruir: DestroyRef): void {
   const ventana = anfitrion.ownerDocument.defaultView;
-  const lienzo = anfitrion.querySelector<HTMLElement>('.list-inner');
+  const lienzo = anfitrion.querySelector<HTMLElement>('.spine-page');
   const svg = anfitrion.querySelector<SVGSVGElement>('.spine-svg');
 
   if (ventana === null || lienzo === null || svg === null) {
@@ -68,28 +72,28 @@ function conectarVertebras(anfitrion: HTMLElement, destruir: DestroyRef): void {
   }
 
   const trazos = Array.from(svg.querySelectorAll<SVGPathElement>('path'));
-  const vertebras = Array.from(lienzo.querySelectorAll<HTMLElement>('.joint'));
-  let fracciones: readonly number[] = vertebras.map(() => 0);
-  let conectado = false;
-
-  svg.style.setProperty('--duracion', `${DURACION}s`);
+  const vertebras = Array.from(lienzo.querySelectorAll<HTMLElement>('.vb-joint'));
+  let acumulados: readonly number[] = vertebras.map(() => 0);
+  let encendidas = 0;
 
   const centro = (elemento: HTMLElement, marco: DOMRect): Punto => {
     const caja = elemento.getBoundingClientRect();
     return { x: caja.left + caja.width / 2 - marco.left, y: caja.top + caja.height / 2 - marco.top };
   };
 
-  const tramo = (desde: Punto, hasta: Punto, indice: number, vertical: boolean): string => {
-    if (vertical) {
-      const alto = hasta.y - desde.y;
-      return `C ${desde.x - 22} ${desde.y + alto * 0.35} ${hasta.x - 22} ${hasta.y - alto * 0.35} ${hasta.x} ${hasta.y}`;
+  const tramo = (desde: Punto, hasta: Punto, indice: number): string => {
+    const alto = hasta.y - desde.y;
+
+    if (Math.abs(alto) < 30) {
+      const ancho = hasta.x - desde.x;
+      return `C ${desde.x + ancho * 0.25} ${desde.y - ARCO} ${hasta.x - ancho * 0.25} ${hasta.y - ARCO} ${hasta.x} ${hasta.y}`;
     }
-    if (indice === 0) {
-      return `C ${desde.x + 70} ${desde.y} ${hasta.x} ${hasta.y - 90} ${hasta.x} ${hasta.y}`;
-    }
-    const ancho = hasta.x - desde.x;
-    return `C ${desde.x + ancho * 0.25} ${desde.y - 110} ${hasta.x - ancho * 0.25} ${hasta.y - 110} ${hasta.x} ${hasta.y}`;
+
+    const onda = indice % 2 === 0 ? ONDA : -ONDA;
+    return `C ${desde.x + onda} ${desde.y + alto * 0.45} ${hasta.x - onda} ${hasta.y - alto * 0.45} ${hasta.x} ${hasta.y}`;
   };
+
+  const largoHasta = (cantidad: number): number => (cantidad === 0 ? 0 : (acumulados[cantidad - 1] ?? 0));
 
   const medir = (d: string): number => {
     const prueba = ventana.document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -108,71 +112,94 @@ function conectarVertebras(anfitrion: HTMLElement, destruir: DestroyRef): void {
       return;
     }
 
-    const vertical = Math.abs(puntos[puntos.length - 1].x - puntos[1].x) < 24;
     const partes = [`M ${puntos[0].x} ${puntos[0].y}`];
-    const acumulados = [0];
+    const largos = [0];
 
     for (let indice = 0; indice < puntos.length - 1; indice++) {
-      partes.push(tramo(puntos[indice], puntos[indice + 1], indice, vertical));
-      acumulados.push(medir(partes.join(' ')));
+      partes.push(tramo(puntos[indice], puntos[indice + 1], indice));
+      largos.push(medir(partes.join(' ')));
     }
 
     const d = partes.join(' ');
-    const total = Math.max(1, acumulados[acumulados.length - 1]);
+    acumulados = largos;
 
     trazos.forEach((trazo: SVGPathElement) => trazo.setAttribute('d', d));
-    svg.style.setProperty('--largo', `${total.toFixed(1)}px`);
-    fracciones = acumulados.map((largo: number) => largo / total);
+    svg.style.setProperty('--duracion', '0s');
+    svg.style.setProperty('--largo', `${Math.max(1, largos[largos.length - 1]).toFixed(1)}px`);
+    svg.style.setProperty('--dibujado', `${largoHasta(encendidas).toFixed(1)}px`);
   };
 
-  const aplicar = (encender: boolean): void => {
-    conectado = encender;
-    lienzo.classList.toggle('conectado', encender);
+  const encender = (vertebra: HTMLElement, espera: number, encendida: boolean): void => {
+    const marca = `${espera.toFixed(2)}s`;
+    const pieza = vertebra.parentElement;
 
-    vertebras.forEach((vertebra: HTMLElement, indice: number) => {
-      const fraccion = fracciones[indice] ?? 0;
-      const espera = `${((encender ? fraccion : 1 - fraccion) * DURACION).toFixed(2)}s`;
-      const tarjeta = vertebra.closest<HTMLElement>('.credential');
+    vertebra.style.setProperty('--d', marca);
+    vertebra.classList.toggle('on', encendida);
 
-      vertebra.style.setProperty('--d', espera);
-      vertebra.classList.toggle('on', encender);
+    if (pieza !== null) {
+      pieza.style.setProperty('--d', marca);
+      pieza.classList.toggle('on', encendida);
+    }
+  };
 
-      if (tarjeta !== null) {
-        tarjeta.style.setProperty('--d', espera);
-        tarjeta.classList.toggle('on', encender);
+  const avanzar = (): void => {
+    const linea = ventana.innerHeight * LINEA;
+    const objetivo = vertebras.filter((vertebra: HTMLElement) => vertebra.getBoundingClientRect().top < linea).length;
+
+    if (objetivo === encendidas) {
+      return;
+    }
+
+    const desde = largoHasta(encendidas);
+    const hasta = largoHasta(objetivo);
+    const duracion = Math.min(DURACION_MAXIMA, Math.abs(hasta - desde) / VELOCIDAD);
+    const ritmo = duracion > 0 ? Math.abs(hasta - desde) / duracion : VELOCIDAD;
+
+    svg.style.setProperty('--duracion', `${duracion.toFixed(2)}s`);
+    svg.style.setProperty('--dibujado', `${hasta.toFixed(1)}px`);
+
+    if (objetivo > encendidas) {
+      for (let indice = encendidas; indice < objetivo; indice++) {
+        encender(vertebras[indice], (largoHasta(indice + 1) - desde) / ritmo, true);
       }
-    });
+    } else {
+      for (let indice = objetivo; indice < encendidas; indice++) {
+        encender(vertebras[indice], (desde - largoHasta(indice + 1)) / ritmo, false);
+      }
+    }
+
+    encendidas = objetivo;
   };
 
+  let reconstruir = false;
   let pendiente = false;
-  const redimensionado = new ventana.ResizeObserver(() => {
+  const pedir = (): void => {
     if (pendiente) {
       return;
     }
     pendiente = true;
     ventana.requestAnimationFrame(() => {
       pendiente = false;
-      construir();
+      if (reconstruir) {
+        reconstruir = false;
+        construir();
+      }
+      avanzar();
     });
+  };
+
+  const redimensionado = new ventana.ResizeObserver(() => {
+    reconstruir = true;
+    pedir();
   });
 
-  const observador = new ventana.IntersectionObserver(
-    (entradas: IntersectionObserverEntry[]) => {
-      entradas.forEach((entrada: IntersectionObserverEntry) => {
-        if (entrada.isIntersecting !== conectado) {
-          aplicar(entrada.isIntersecting);
-        }
-      });
-    },
-    { threshold: 0.3 },
-  );
-
   construir();
+  avanzar();
   redimensionado.observe(lienzo);
-  observador.observe(lienzo);
+  ventana.addEventListener('scroll', pedir, { passive: true });
 
   destruir.onDestroy(() => {
     redimensionado.disconnect();
-    observador.disconnect();
+    ventana.removeEventListener('scroll', pedir);
   });
 }

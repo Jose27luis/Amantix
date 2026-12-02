@@ -1,56 +1,59 @@
-<section class="page-head">
-  <div class="container page-head-grid">
-    <div class="page-head-copy reveal reveal-left">
-      <span class="eyebrow">Catálogo · {{ products.length.toString().padStart(2, '0') }} sistemas</span>
-      <h1 class="page-title">Productos Amantix</h1>
-      <p class="page-lead">
-        Tres sistemas en producción para facturar, atender y manejar caja. Elige el tuyo o combínalos.
-      </p>
+<div class="spine-page">
+  <svg class="spine-svg" aria-hidden="true">
+    <defs>
+      <mask id="vertebras-productos" maskUnits="userSpaceOnUse" x="-500" y="-500" width="5000" height="30000">
+        <path class="spine-mask" />
+      </mask>
+    </defs>
+    <path class="spine-track" />
+    <path class="spine-fill" mask="url(#vertebras-productos)" />
+  </svg>
+
+  <section class="page-head">
+    <div class="container page-head-grid">
+      <div class="page-head-copy reveal reveal-left">
+        <span class="vb-joint head-joint" aria-hidden="true"></span>
+        <span class="eyebrow">Catálogo · {{ products.length.toString().padStart(2, '0') }} sistemas</span>
+        <h1 class="page-title">Productos Amantix</h1>
+        <p class="page-lead">
+          Tres sistemas en producción para facturar, atender y manejar caja. Elige el tuyo o combínalos.
+        </p>
+      </div>
+      <div class="page-head-media reveal reveal-right">
+        <img src="/productos/catalogo.png" alt="Los tres sistemas de Amantix" width="1000" height="848" />
+      </div>
     </div>
-    <div class="page-head-media reveal reveal-right">
-      <img src="/productos/catalogo.png" alt="Los tres sistemas de Amantix" width="1000" height="848" />
+  </section>
+
+  <section class="list">
+    <div class="container">
+      <header class="list-head">
+        <span class="vb-joint head-joint" aria-hidden="true"></span>
+        <span class="eyebrow">El catálogo · elige tu sistema</span>
+        <h2 class="list-title">Un sistema para cada parte de tu negocio</h2>
+      </header>
+
+      <div class="cards">
+        @for (product of products; track product.slug) {
+          <article class="credential">
+            <span class="vb-joint credential-joint" aria-hidden="true"></span>
+            <header class="credential-head">
+              <span class="credential-code">{{ product.code }}</span>
+            </header>
+            <h2 class="credential-name">{{ product.name }}</h2>
+            <p class="credential-desc">{{ product.shortDescription }}</p>
+            <div class="credential-media">
+              <img [src]="product.image" [alt]="product.name" width="900" height="491" loading="lazy" />
+            </div>
+            <div class="credential-actions">
+              <a [routerLink]="['/productos', product.slug]" class="btn btn-ghost">Ver detalle</a>
+              <a [href]="product.productionUrl" target="_blank" rel="noopener" class="credential-link">Ir al sistema ↗</a>
+            </div>
+          </article>
+        }
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="list">
-  <div class="container list-inner">
-    <svg class="spine-svg" aria-hidden="true">
-      <defs>
-        <mask id="vertebras-productos" maskUnits="userSpaceOnUse" x="-200" y="-200" width="4000" height="6000">
-          <path class="spine-mask" />
-        </mask>
-      </defs>
-      <path class="spine-track" />
-      <path class="spine-fill" mask="url(#vertebras-productos)" />
-    </svg>
-
-    <header class="list-head">
-      <span class="joint joint-start" aria-hidden="true"></span>
-      <span class="eyebrow">El catálogo · elige tu sistema</span>
-      <h2 class="list-title">Un sistema para cada parte de tu negocio</h2>
-    </header>
-
-    <div class="cards">
-      @for (product of products; track product.slug) {
-        <article class="credential">
-          <span class="joint" aria-hidden="true"></span>
-          <header class="credential-head">
-            <span class="credential-code">{{ product.code }}</span>
-          </header>
-          <h2 class="credential-name">{{ product.name }}</h2>
-          <p class="credential-desc">{{ product.shortDescription }}</p>
-          <div class="credential-media">
-            <img [src]="product.image" [alt]="product.name" width="900" height="491" loading="lazy" />
-          </div>
-          <div class="credential-actions">
-            <a [routerLink]="['/productos', product.slug]" class="btn btn-ghost">Ver detalle</a>
-            <a [href]="product.productionUrl" target="_blank" rel="noopener" class="credential-link">Ir al sistema ↗</a>
-          </div>
-        </article>
-      }
-    </div>
-  </div>
-</section>
-
-<app-local-solutions />
+  <app-local-solutions [vertebras]="true" />
+</div>
