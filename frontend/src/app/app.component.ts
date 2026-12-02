@@ -21,6 +21,7 @@ export class AppComponent {
   private readonly router = inject(Router);
   private observer: IntersectionObserver | null = null;
   private readonly observed = new WeakSet<Element>();
+  private readonly visibles = new WeakSet<Element>();
 
   protected readonly esPanel = toSignal(
     this.router.events.pipe(
@@ -40,12 +41,43 @@ export class AppComponent {
       this.observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
+            if (entry.isIntersecting) {
+              this.visibles.add(entry.target);
+            } else {
+              this.visibles.delete(entry.target);
+            }
             entry.target.classList.toggle('reveal-visible', entry.isIntersecting);
           }
         },
         { threshold: 0.16, rootMargin: '0px 0px -8% 0px' },
       );
       this.scan();
+
+      let pendiente = false;
+      new MutationObserver((cambios: MutationRecord[]) => {
+        let agregados = false;
+
+        for (const cambio of cambios) {
+          if (cambio.type === 'childList') {
+            agregados = true;
+            continue;
+          }
+
+          const elemento = cambio.target as Element;
+          if (this.visibles.has(elemento) && !elemento.classList.contains('reveal-visible')) {
+            elemento.classList.add('reveal-visible');
+          }
+        }
+
+        if (!agregados || pendiente) {
+          return;
+        }
+        pendiente = true;
+        requestAnimationFrame(() => {
+          pendiente = false;
+          this.scan();
+        });
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     });
 
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
