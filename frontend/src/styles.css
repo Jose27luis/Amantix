@@ -154,6 +154,161 @@ a { color: inherit; text-decoration: none; }
   outline-offset: 2px;
 }
 
+.vb-wrap {
+  --vb-avance: 0;
+  --vb-x: 34px;
+  --vb-content: 84px;
+  --vb-top: 88px;
+  --vb-bottom: 90px;
+  position: relative;
+}
+
+.vb-wrap .container {
+  position: relative;
+  padding-left: var(--vb-content);
+}
+
+.vb-spine {
+  position: absolute;
+  top: var(--vb-top);
+  bottom: var(--vb-bottom);
+  left: calc(max(0px, (100% - var(--container)) / 2) + var(--vb-x) - 2px);
+  width: 4px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vb-track,
+.vb-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 9px, transparent 9px 15px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 9px, transparent 9px 15px);
+}
+
+.vb-track {
+  background: var(--line-2);
+  opacity: 0.7;
+}
+
+.vb-fill {
+  background: var(--brass);
+  clip-path: inset(0 0 calc((1 - var(--vb-avance)) * 100%) 0);
+}
+
+.vb-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--vb-avance) * 100%);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: var(--brass);
+  border: 2px solid var(--cloud);
+  border-radius: 2px;
+  transform: rotate(45deg);
+  animation: vb-latido 1.8s ease-out infinite;
+}
+
+.vb-node {
+  position: absolute;
+  top: 6px;
+  left: calc(var(--vb-x) - 9px);
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line-2);
+  border-radius: 3px;
+  background: var(--cloud);
+  transform: rotate(45deg);
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.vb-node::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--vb-content) - var(--vb-x) - 14px);
+  height: 2px;
+  background: var(--brass);
+  transform-origin: left center;
+  transform: rotate(-45deg) scaleX(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.vb-node.vb-on {
+  background: var(--brass);
+  border-color: var(--brass);
+  transform: rotate(45deg) scale(1.15);
+}
+
+.vb-node.vb-on::after {
+  transform: rotate(-45deg) scaleX(1);
+}
+
+.vb-node.vb-inner {
+  left: calc(var(--vb-x) - var(--vb-content) - 9px);
+}
+
+.vb-node.vb-inner::after {
+  width: calc(var(--vb-content) - var(--vb-x) - 8px);
+}
+
+.vb-node.vb-sm {
+  width: 12px;
+  height: 12px;
+}
+
+.vb-node.vb-sm.vb-inner {
+  left: calc(var(--vb-x) - var(--vb-content) - 6px);
+}
+
+.vb-node.vb-sm.vb-on {
+  transform: rotate(45deg);
+}
+
+.vb-node.vb-dark {
+  background: var(--ink-2);
+  border-color: var(--steel);
+}
+
+.vb-node.vb-dark.vb-on {
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+@keyframes vb-latido {
+  0% { box-shadow: 0 0 0 0 rgba(176, 137, 79, 0.45); }
+  70% { box-shadow: 0 0 0 12px rgba(176, 137, 79, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(176, 137, 79, 0); }
+}
+
+@media (max-width: 640px) {
+  .vb-wrap {
+    --vb-x: 22px;
+    --vb-content: 52px;
+  }
+
+  .vb-node {
+    width: 14px;
+    height: 14px;
+    left: calc(var(--vb-x) - 7px);
+  }
+
+  .vb-node.vb-inner {
+    left: calc(var(--vb-x) - var(--vb-content) - 7px);
+  }
+
+  .vb-node.vb-sm,
+  .vb-node.vb-sm.vb-inner {
+    width: 10px;
+    height: 10px;
+    left: calc(var(--vb-x) - var(--vb-content) - 5px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js-reveal .reveal { opacity: 1; transform: none; }
