@@ -1,0 +1,204 @@
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Ruta">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Política de privacidad</span>
+    </nav>
+    <span class="eyebrow">Legal · Datos personales</span>
+    <h1 class="page-title">Política de privacidad</h1>
+    <p class="page-lead">
+      Cómo tratamos los datos que nos dejas en este sitio y en nuestros sistemas, según la Ley N.° 29733, Ley de
+      Protección de Datos Personales, y su reglamento.
+    </p>
+    <p class="updated">Última actualización · {{ actualizada }}</p>
+  </div>
+</section>
+
+<div class="container layout">
+  <nav class="index" aria-label="Contenido de la política">
+    <span class="index-label">Contenido</span>
+    <ol class="index-list">
+      @for (apartado of apartados; track apartado.id; let i = $index) {
+        <li>
+          <a [href]="'/privacidad#' + apartado.id" class="index-link" (click)="irA($event, apartado.id)">
+            <span class="index-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            {{ apartado.nombre }}
+          </a>
+        </li>
+      }
+    </ol>
+  </nav>
+
+  <article class="body">
+    <aside class="summary">
+      <h2 class="summary-title">En resumen</h2>
+      <ul class="summary-list">
+        <li>Solo pedimos los datos que necesitamos para responderte o prestarte el servicio.</li>
+        <li>No vendemos ni alquilamos tus datos, y no los usamos para publicidad de terceros.</li>
+        <li>Las solicitudes de demo que no terminan en contrato se borran a los 12 meses.</li>
+        <li>Puedes pedir ver, corregir o borrar tus datos escribiendo a {{ correo }}.</li>
+      </ul>
+    </aside>
+
+    <section class="block" id="responsable">
+      <span class="block-number">01</span>
+      <h2>Quién es responsable de tus datos</h2>
+      <p>El responsable del tratamiento de tus datos personales es:</p>
+      <dl class="facts">
+        <div>
+          <dt>Razón social</dt>
+          <dd>AMANTIX TECHNOLOGY S.A.C.</dd>
+        </div>
+        <div>
+          <dt>Nombre comercial</dt>
+          <dd>Amantix</dd>
+        </div>
+        <div>
+          <dt>RUC</dt>
+          <dd class="mono">20616041089</dd>
+        </div>
+        <div>
+          <dt>Domicilio fiscal</dt>
+          <dd>Pj. Luna Pizarro Mz. J12 Lote 25, A.H. Señor de los Milagros, Tambopata, Madre de Dios, Perú</dd>
+        </div>
+        <div>
+          <dt>Correo</dt>
+          <dd><a [href]="'mailto:' + correo">{{ correo }}</a></dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a [href]="whatsapp" target="_blank" rel="noopener" class="mono">{{ whatsappVisible }}</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="block" id="datos">
+      <span class="block-number">02</span>
+      <h2>Qué datos recogemos</h2>
+      <h3>Cuando nos escribes desde el sitio</h3>
+      <p>
+        En el formulario de contacto te pedimos nombre, empresa, correo, teléfono, el sistema que te interesa y tu
+        mensaje. Empresa y teléfono son opcionales. Junto con tu solicitud guardamos la fecha, la página desde la que
+        nos escribiste y la dirección IP de la conexión, para evitar envíos automáticos y abusos.
+      </p>
+      <h3>Cuando eres cliente</h3>
+      <p>
+        Para darte acceso al panel y a los sistemas registramos los datos de tu empresa (razón social, RUC, dirección y
+        contacto) y de las personas que la usan (nombre, correo y contraseña cifrada). También guardamos los tickets de
+        soporte que abras y un registro de las acciones importantes dentro del panel.
+      </p>
+      <h3>Los datos que registras en nuestros sistemas</h3>
+      <p>
+        Los comprobantes, clientes, productos y demás información que tu empresa ingresa en Facturador Amantix,
+        Restaurant Sumaqta o Agente Amantix son de tu empresa. Los tratamos solo por encargo tuyo, para que el sistema
+        funcione, y no los usamos para nada más.
+      </p>
+    </section>
+
+    <section class="block" id="finalidad">
+      <span class="block-number">03</span>
+      <h2>Para qué los usamos</h2>
+      <ul>
+        <li>Responder tu solicitud, coordinar la demo y enviarte una cotización.</li>
+        <li>Darte acceso a los sistemas, prestarte el servicio contratado y atender tu soporte.</li>
+        <li>Emitir tus comprobantes de pago y cumplir con nuestras obligaciones tributarias y legales.</li>
+        <li>Mantener la seguridad del sitio y de los sistemas, y detectar usos indebidos.</li>
+      </ul>
+      <p>
+        Usamos tus datos con tu consentimiento, que nos das al enviar el formulario, para cumplir el contrato cuando
+        eres cliente y para cumplir obligaciones legales. No tomamos decisiones automáticas sobre ti ni elaboramos
+        perfiles.
+      </p>
+    </section>
+
+    <section class="block" id="compartir">
+      <span class="block-number">04</span>
+      <h2>Con quién los compartimos</h2>
+      <p>No vendemos, alquilamos ni cedemos tus datos. Solo los conocen:</p>
+      <ul>
+        <li>SUNAT, cuando emitimos tus comprobantes electrónicos.</li>
+        <li>Las autoridades que los pidan por mandato legal.</li>
+        <li>
+          Los proveedores que nos dan la infraestructura para operar, como el alojamiento de los servidores y el
+          servicio de red y protección del sitio (Cloudflare). Este último puede procesar datos técnicos de la
+          conexión fuera del Perú.
+        </li>
+      </ul>
+      <p>Estos proveedores solo pueden usar los datos para darnos su servicio, con la debida confidencialidad.</p>
+    </section>
+
+    <section class="block" id="plazo">
+      <span class="block-number">05</span>
+      <h2>Cuánto tiempo los guardamos</h2>
+      <ul>
+        <li>Solicitudes de demo que no terminan en contrato: 12 meses desde el último contacto. Luego se borran solas.</li>
+        <li>Datos de clientes: mientras dure el servicio y, después, el tiempo que exijan las normas tributarias y legales.</li>
+        <li>Datos que tu empresa registra en los sistemas: mientras dure el servicio. Al terminar, te ayudamos a exportarlos antes de eliminarlos.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="seguridad">
+      <span class="block-number">06</span>
+      <h2>Cómo los protegemos</h2>
+      <ul>
+        <li>Todo viaja cifrado por HTTPS.</li>
+        <li>Cada empresa cliente opera con su propia base de datos, aislada de las demás.</li>
+        <li>Las contraseñas se guardan cifradas y nadie del equipo puede verlas.</li>
+        <li>El acceso interno está limitado a quienes lo necesitan, y las acciones importantes quedan registradas.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="cookies">
+      <span class="block-number">07</span>
+      <h2>Cookies</h2>
+      <p>
+        El sitio público no usa cookies de seguimiento ni herramientas de analítica o publicidad de terceros. El panel
+        de clientes guarda en tu navegador tu sesión iniciada y si prefieres el menú lateral abierto o cerrado. La
+        sesión se borra al cerrar sesión.
+      </p>
+    </section>
+
+    <section class="block" id="derechos">
+      <span class="block-number">08</span>
+      <h2>Tus derechos</h2>
+      <p>Sobre tus datos personales puedes, en cualquier momento:</p>
+      <ul>
+        <li>Acceder a ellos y saber cómo los tratamos.</li>
+        <li>Corregirlos o actualizarlos.</li>
+        <li>Pedir que los borremos, salvo los que la ley nos obliga a conservar.</li>
+        <li>Oponerte a que los usemos o retirar tu consentimiento.</li>
+      </ul>
+      <p>
+        Escríbenos a <a [href]="'mailto:' + correo + '?subject=Datos%20personales'">{{ correo }}</a> con el asunto
+        "Datos personales", indicando qué necesitas y un documento que acredite tu identidad. Te respondemos dentro de
+        los plazos que fija la ley.
+      </p>
+      <p>
+        Si no quedas conforme con nuestra respuesta, puedes presentar un reclamo ante la Autoridad Nacional de
+        Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.
+      </p>
+    </section>
+
+    <section class="block" id="cambios">
+      <span class="block-number">09</span>
+      <h2>Cambios a esta política</h2>
+      <p>
+        Si cambiamos la forma en que tratamos tus datos, actualizaremos esta página y su fecha. Si el cambio es
+        importante y eres cliente, te avisaremos por correo antes de aplicarlo.
+      </p>
+      <p>Este sitio y nuestros servicios no están dirigidos a menores de edad.</p>
+    </section>
+
+    <aside class="contact-box">
+      <div>
+        <h2>¿Tienes una duda sobre tus datos?</h2>
+        <p>Escríbenos y te respondemos el mismo día.</p>
+      </div>
+      <div class="contact-actions">
+        <a [href]="'mailto:' + correo + '?subject=Datos%20personales'" class="btn btn-primary">Escribir al correo</a>
+        <a [href]="whatsapp" target="_blank" rel="noopener" class="btn btn-ghost">Escribir por WhatsApp</a>
+      </div>
+    </aside>
+  </article>
+</div>

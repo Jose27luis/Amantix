@@ -27,6 +27,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/contacto/contacto.component').then((m) => m.ContactoComponent),
   },
   {
+    path: 'privacidad',
+    loadComponent: () => import('./pages/privacy/privacy.component').then((m) => m.PrivacyComponent),
+  },
+  {
     path: 'gracias',
     loadComponent: () => import('./pages/gracias/gracias.component').then((m) => m.GraciasComponent),
   },
