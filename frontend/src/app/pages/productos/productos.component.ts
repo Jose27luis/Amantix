@@ -4,11 +4,12 @@ import { PRODUCTS } from '../../data/products';
 import { SITIO_URL, SeoService } from '../../core/seo.service';
 import { LocalSolutionsComponent } from '../../components/local-solutions/local-solutions.component';
 import { CurvedSpineDirective } from '../../core/curved-spine.directive';
+import { PartnerServicesComponent } from '../../components/partner-services/partner-services.component';
 
 @Component({
   selector: 'app-productos',
   standalone: true,
-  imports: [RouterLink, LocalSolutionsComponent, CurvedSpineDirective],
+  imports: [RouterLink, LocalSolutionsComponent, CurvedSpineDirective, PartnerServicesComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './productos.component.html',
   styleUrl: './productos.component.css',
