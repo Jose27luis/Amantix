@@ -136,6 +136,44 @@
   color: var(--brass-dark);
 }
 
+.local-head-vert {
+  position: relative;
+  padding-left: 30px;
+}
+
+.local-head-joint {
+  top: 6px;
+  left: 0;
+}
+
+.local-card-vert {
+  isolation: isolate;
+  padding-top: 46px;
+}
+
+.local-card-joint {
+  top: 14px;
+  left: 50%;
+  margin-left: -9px;
+}
+
+.local-card-paint {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--brass-50), rgba(255, 255, 255, 0) 90%);
+  clip-path: circle(0% at 50% 23px);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0s) + 0.1s);
+}
+
+.local-card-vert.on {
+  border-color: rgba(176, 137, 79, 0.6);
+}
+
+.local-card-vert.on .local-card-paint {
+  clip-path: circle(150% at 50% 23px);
+}
+
 @media (max-width: 1100px) {
   .local-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

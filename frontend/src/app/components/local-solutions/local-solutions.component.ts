@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PAGINAS_LOCALES } from '../../data/local-pages';
 import { RubroIllustrationComponent } from '../rubro-illustration/rubro-illustration.component';
@@ -12,5 +12,7 @@ import { RubroIllustrationComponent } from '../rubro-illustration/rubro-illustra
   styleUrl: './local-solutions.component.css',
 })
 export class LocalSolutionsComponent {
+  readonly vertebras = input(false);
+
   protected readonly soluciones = PAGINAS_LOCALES;
 }
