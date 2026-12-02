@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { PRODUCTS } from '../../data/products';
 import { SITIO_URL, SeoService } from '../../core/seo.service';
 import { LocalSolutionsComponent } from '../../components/local-solutions/local-solutions.component';
+import { SpineDirective } from '../../core/spine.directive';
 
 @Component({
   selector: 'app-productos',
   standalone: true,
-  imports: [RouterLink, LocalSolutionsComponent],
+  imports: [RouterLink, LocalSolutionsComponent, SpineDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './productos.component.html',
   styleUrl: './productos.component.css',
