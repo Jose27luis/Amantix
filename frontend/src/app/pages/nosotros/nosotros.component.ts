@@ -1,5 +1,14 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  NgZone,
+  afterNextRender,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
 import { SiteGalleryComponent } from '../../components/site-gallery/site-gallery.component';
@@ -42,9 +51,70 @@ export class NosotrosComponent {
         'Amantix nació en Puerto Maldonado para crear sistemas que cuadren, cumplan con SUNAT y no fallen cuando hay dinero de por medio.',
       ruta: '/nosotros',
     });
+
+    const zona = inject(NgZone);
+    const destruir = inject(DestroyRef);
+
+    afterNextRender(() => {
+      zona.runOutsideAngular(() => {
+        const ventana = this.documento.defaultView;
+
+        if (ventana === null) {
+          return;
+        }
+
+        let pendiente = false;
+        const pedir = (): void => {
+          if (pendiente) {
+            return;
+          }
+          pendiente = true;
+          ventana.requestAnimationFrame(() => {
+            pendiente = false;
+            this.actualizarColumna(ventana);
+          });
+        };
+
+        ventana.addEventListener('scroll', pedir, { passive: true });
+        ventana.addEventListener('resize', pedir, { passive: true });
+        this.actualizarColumna(ventana);
+
+        destruir.onDestroy(() => {
+          ventana.removeEventListener('scroll', pedir);
+          ventana.removeEventListener('resize', pedir);
+        });
+      });
+    });
   }
 
   private readonly documento = inject(DOCUMENT);
+
+  private readonly columna = viewChild.required<ElementRef<HTMLElement>>('columna');
+
+  private actualizarColumna(ventana: Window): void {
+    const columna = this.columna().nativeElement;
+    const linea = ventana.innerHeight * 0.55;
+    const caja = columna.getBoundingClientRect();
+    const avance = Math.min(1, Math.max(0, (linea - caja.top) / Math.max(1, caja.height)));
+
+    columna.style.setProperty('--avance', avance.toFixed(4));
+
+    columna.querySelectorAll<HTMLElement>('.node').forEach((nodo: HTMLElement) => {
+      nodo.classList.toggle('node-on', nodo.getBoundingClientRect().top < linea);
+    });
+
+    let actual = '';
+    this.secciones.forEach((seccion: Seccion) => {
+      const elemento = this.documento.getElementById(seccion.id);
+      if (elemento !== null && elemento.getBoundingClientRect().top < ventana.innerHeight * 0.4) {
+        actual = seccion.id;
+      }
+    });
+
+    this.documento.querySelectorAll<HTMLElement>('.toc-link').forEach((enlace: HTMLElement) => {
+      enlace.classList.toggle('toc-on', enlace.dataset['seccion'] === actual);
+    });
+  }
 
   protected irA(evento: MouseEvent, id: string): void {
     const destino = this.documento.getElementById(id);

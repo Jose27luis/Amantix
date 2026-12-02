@@ -24,7 +24,7 @@
     <ul class="toc-list">
       @for (seccion of secciones; track seccion.id) {
         <li>
-          <a [href]="'/nosotros#' + seccion.id" class="toc-link" (click)="irA($event, seccion.id)">{{ seccion.nombre }}</a>
+          <a [href]="'/nosotros#' + seccion.id" class="toc-link" [attr.data-seccion]="seccion.id" (click)="irA($event, seccion.id)">{{ seccion.nombre }}</a>
         </li>
       }
     </ul>
@@ -42,80 +42,95 @@
   </div>
 </section>
 
-<section class="story anchor" id="quienes-somos">
-  <div class="container story-grid">
-    <div class="story-block reveal reveal-left">
-      <span class="eyebrow">Misión</span>
-      <p>
-        Construir software empresarial confiable que cualquier negocio del Perú pueda facturar, operar y controlar,
-        con seguridad por diseño y precisión en cada sistema.
-      </p>
-    </div>
-    <div class="story-block reveal reveal-right">
-      <span class="eyebrow">Por qué Amantix</span>
-      <p>
-        El nombre viene de la mantis religiosa: quieta, precisa y sin margen de error. Así queremos que funcionen
-        nuestros sistemas cuando manejan tus ventas, tu caja y tus comprobantes.
-      </p>
-    </div>
+<div class="spine-wrap" #columna>
+  <div class="spine" aria-hidden="true">
+    <span class="spine-track"></span>
+    <span class="spine-fill"></span>
+    <span class="spine-head"></span>
   </div>
-</section>
 
-<section class="catalog anchor" id="que-hacemos">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Qué hacemos · {{ products.length }} sistemas</span>
-        <h2 class="section-title">Elige el sistema para tu negocio</h2>
+  <section class="story anchor" id="quienes-somos">
+    <div class="container story-grid">
+      <span class="node" aria-hidden="true"></span>
+      <div class="story-block reveal reveal-left">
+        <span class="eyebrow">01 · Misión</span>
+        <p>
+          Construir software empresarial confiable que cualquier negocio del Perú pueda facturar, operar y controlar,
+          con seguridad por diseño y precisión en cada sistema.
+        </p>
       </div>
-      <a routerLink="/productos" class="section-link">Ver todos los productos →</a>
-    </div>
-    <div class="catalog-grid">
-      @for (product of products; track product.slug) {
-        <a [routerLink]="['/productos', product.slug]" class="credential reveal" [style.transition-delay.ms]="$index * 80">
-          <span class="credential-code">{{ product.code }}</span>
-          <h3 class="credential-name">{{ product.name }}</h3>
-          <p class="credential-desc">{{ product.shortDescription }}</p>
-          <span class="credential-link">Conocer el sistema →</span>
-        </a>
-      }
-    </div>
-  </div>
-</section>
-
-<section class="process anchor" id="como-trabajamos">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Cómo trabajamos · {{ pasos.length }} pasos</span>
-        <h2 class="section-title">No te dejamos solo después de la venta</h2>
+      <div class="story-block reveal reveal-right">
+        <span class="eyebrow">Por qué Amantix</span>
+        <p>
+          El nombre viene de la mantis religiosa: quieta, precisa y sin margen de error. Así queremos que funcionen
+          nuestros sistemas cuando manejan tus ventas, tu caja y tus comprobantes.
+        </p>
       </div>
     </div>
-    <ol class="steps">
-      @for (paso of pasos; track paso.titulo) {
-        <li class="step reveal" [style.transition-delay.ms]="$index * 80">
-          <span class="step-number">{{ paso.numero }}</span>
-          <h3 class="step-title">{{ paso.titulo }}</h3>
-          <p class="step-desc">{{ paso.descripcion }}</p>
-        </li>
-      }
-    </ol>
-  </div>
-</section>
+  </section>
 
-<section class="values anchor" id="valores">
-  <div class="container">
-    <span class="eyebrow">Valores</span>
-    <div class="values-grid">
-      @for (value of values; track value.title) {
-        <div class="value reveal" [style.transition-delay.ms]="$index * 80">
-          <h2 class="value-title">{{ value.title }}</h2>
-          <p class="value-desc">{{ value.description }}</p>
+  <section class="catalog anchor" id="que-hacemos">
+    <div class="container">
+      <span class="node" aria-hidden="true"></span>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · Qué hacemos · {{ products.length }} sistemas</span>
+          <h2 class="section-title">Elige el sistema para tu negocio</h2>
         </div>
-      }
+        <a routerLink="/productos" class="section-link">Ver todos los productos →</a>
+      </div>
+      <div class="catalog-grid">
+        @for (product of products; track product.slug) {
+          <a [routerLink]="['/productos', product.slug]" class="credential reveal" [style.transition-delay.ms]="$index * 80">
+            <span class="credential-code">{{ product.code }}</span>
+            <h3 class="credential-name">{{ product.name }}</h3>
+            <p class="credential-desc">{{ product.shortDescription }}</p>
+            <span class="credential-link">Conocer el sistema →</span>
+          </a>
+        }
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="process anchor" id="como-trabajamos">
+    <div class="container">
+      <span class="node node-dark" aria-hidden="true"></span>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · Cómo trabajamos · {{ pasos.length }} pasos</span>
+          <h2 class="section-title">No te dejamos solo después de la venta</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        @for (paso of pasos; track paso.titulo) {
+          <li class="step reveal reveal-right" [style.transition-delay.ms]="80">
+            <span class="node node-sm node-dark" aria-hidden="true"></span>
+            <span class="step-number">{{ paso.numero }}</span>
+            <div>
+              <h3 class="step-title">{{ paso.titulo }}</h3>
+              <p class="step-desc">{{ paso.descripcion }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="values anchor" id="valores">
+    <div class="container">
+      <span class="node" aria-hidden="true"></span>
+      <span class="eyebrow">04 · Valores</span>
+      <div class="values-grid">
+        @for (value of values; track value.title) {
+          <div class="value reveal" [style.transition-delay.ms]="$index * 80">
+            <h2 class="value-title">{{ value.title }}</h2>
+            <p class="value-desc">{{ value.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</div>
 
 <app-site-gallery ubicacion="nosotros" titulo="Nuestro equipo y nuestro trabajo" />
 
