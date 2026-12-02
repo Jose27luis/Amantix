@@ -23,6 +23,14 @@ export interface CifrasPublicas {
   readonly tickets_resueltos: number;
 }
 
+export interface ServicioAliado {
+  readonly slug: string;
+  readonly nombre: string;
+  readonly resumen: string;
+  readonly detalles: readonly string[];
+  readonly url: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SiteContentService {
   private readonly http = inject(HttpClient);
@@ -35,5 +43,11 @@ export class SiteContentService {
 
   cifras(): Observable<CifrasPublicas> {
     return this.http.get<CifrasPublicas>('/api/stats');
+  }
+
+  serviciosTorres(): Observable<readonly ServicioAliado[]> {
+    return this.http
+      .get<{ data: readonly ServicioAliado[] }>('/api/partners/torres/services')
+      .pipe(map((respuesta: { data: readonly ServicioAliado[] }) => respuesta.data));
   }
 }
