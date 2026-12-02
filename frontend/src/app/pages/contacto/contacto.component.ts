@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  NgZone,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -53,6 +63,91 @@ export class ContactoComponent {
       descripcion:
         'Solicita una demo de Facturador Amantix, Restaurant Sumaqta o Agente Amantix. Te respondemos el mismo día por WhatsApp o correo.',
       ruta: '/contacto',
+    });
+
+    const anfitrion = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const zona = inject(NgZone);
+    const destruir = inject(DestroyRef);
+
+    afterNextRender(() => {
+      zona.runOutsideAngular(() => this.animarAlDesplazar(anfitrion, destruir));
+    });
+  }
+
+  private animarAlDesplazar(anfitrion: HTMLElement, destruir: DestroyRef): void {
+    const ventana = anfitrion.ownerDocument.defaultView;
+    const columna = anfitrion.querySelector<HTMLElement>('.intro-spine');
+    const relleno = anfitrion.querySelector<HTMLElement>('.intro-fill');
+    const vertebras = Array.from(anfitrion.querySelectorAll<HTMLElement>('.intro-vert'));
+    const formulario = anfitrion.querySelector<HTMLElement>('.contact-form');
+
+    if (ventana === null || columna === null || relleno === null || formulario === null) {
+      return;
+    }
+
+    let ultimoY = ventana.scrollY;
+    let bajando = true;
+    const pausa = 0.14;
+
+    const actualizarRelleno = (cambios: number): void => {
+      const encendidas = vertebras.filter((vertebra: HTMLElement) => vertebra.classList.contains('on'));
+      const caja = columna.getBoundingClientRect();
+      relleno.style.setProperty('--duracion', `${0.35 + cambios * pausa}s`);
+
+      if (encendidas.length === 0) {
+        relleno.style.clipPath = bajando ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)';
+        return;
+      }
+
+      const centro = (vertebra: HTMLElement): number => {
+        const nodo = vertebra.querySelector<HTMLElement>('.intro-node');
+        const marco = (nodo ?? vertebra).getBoundingClientRect();
+        return marco.top + marco.height / 2 - caja.top;
+      };
+
+      const arriba = Math.max(0, centro(encendidas[0]));
+      const abajo = Math.max(0, caja.height - centro(encendidas[encendidas.length - 1]));
+      relleno.style.clipPath = `inset(${arriba.toFixed(1)}px 0 ${abajo.toFixed(1)}px 0)`;
+    };
+
+    const observador = new ventana.IntersectionObserver(
+      (entradas: IntersectionObserverEntry[]) => {
+        const y = ventana.scrollY;
+        bajando = y >= ultimoY;
+        ultimoY = y;
+
+        const cambiadas = entradas
+          .filter((entrada: IntersectionObserverEntry) => entrada.target.classList.contains('on') !== entrada.isIntersecting)
+          .sort((a: IntersectionObserverEntry, b: IntersectionObserverEntry) =>
+            bajando ? a.boundingClientRect.top - b.boundingClientRect.top : b.boundingClientRect.top - a.boundingClientRect.top,
+          );
+
+        cambiadas.forEach((entrada: IntersectionObserverEntry, orden: number) => {
+          const elemento = entrada.target as HTMLElement;
+          elemento.style.setProperty('--d', `${(orden * pausa).toFixed(2)}s`);
+          elemento.classList.toggle('on', entrada.isIntersecting);
+        });
+
+        if (cambiadas.length > 0) {
+          actualizarRelleno(cambiadas.length);
+        }
+      },
+      { threshold: 0.35, rootMargin: '-68px 0px 0px 0px' },
+    );
+
+    const observadorFormulario = new ventana.IntersectionObserver(
+      (entradas: IntersectionObserverEntry[]) => {
+        entradas.forEach((entrada: IntersectionObserverEntry) => formulario.classList.toggle('on', entrada.isIntersecting));
+      },
+      { threshold: 0, rootMargin: '-68px 0px -12% 0px' },
+    );
+
+    vertebras.forEach((vertebra: HTMLElement) => observador.observe(vertebra));
+    observadorFormulario.observe(formulario);
+
+    destruir.onDestroy(() => {
+      observador.disconnect();
+      observadorFormulario.disconnect();
     });
   }
 

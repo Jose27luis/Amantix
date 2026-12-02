@@ -35,7 +35,7 @@
   display: inline-flex;
   align-items: center;
   padding: 7px 12px;
-  border: 1px solid var(--teal);
+  border: 1px solid var(--line);
   border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -44,8 +44,13 @@
   background-color: var(--cloud);
   background-image: linear-gradient(var(--teal-50), var(--teal-50));
   background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s), border-color 0.4s ease var(--d, 0s);
+}
+
+.on .trust-tag {
+  border-color: var(--teal);
   background-size: 100% 100%;
-  animation: pintar-teal 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d) both;
 }
 
 .contact-direct {
@@ -86,7 +91,8 @@
 
 .intro-fill {
   background: var(--brass);
-  animation: llenar-columna 2.6s linear 0.2s both;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--duracion, 0.6s) cubic-bezier(0.45, 0, 0.25, 1);
 }
 
 .intro-vert {
@@ -100,11 +106,14 @@
   z-index: 1;
   width: 16px;
   height: 16px;
-  border: 2px solid var(--brass);
+  border: 2px solid var(--line-2);
   border-radius: 3px;
-  background: var(--brass);
-  transform: rotate(45deg);
-  animation: prender 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) both;
+  background: var(--cloud);
+  transform: rotate(45deg) scale(0.7);
+  transition:
+    background 0.3s ease var(--d, 0s),
+    border-color 0.3s ease var(--d, 0s),
+    transform 0.55s cubic-bezier(0.34, 1.8, 0.64, 1) var(--d, 0s);
 }
 
 .intro-node::after {
@@ -116,8 +125,18 @@
   height: 2px;
   background: var(--brass);
   transform-origin: left center;
+  transform: rotate(-45deg) scaleX(0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0s) + 0.12s);
+}
+
+.on .intro-node {
+  background: var(--brass);
+  border-color: var(--brass);
+  transform: rotate(45deg) scale(1);
+}
+
+.on .intro-node::after {
   transform: rotate(-45deg) scaleX(1);
-  animation: costilla 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d) + 0.15s) both;
 }
 
 .intro-node-sm {
@@ -126,9 +145,6 @@
   height: 12px;
   margin-top: -6px;
   left: calc(var(--spine) - var(--sangria) - 6px);
-  border-color: var(--teal);
-  background: var(--teal);
-  animation-name: prender-teal;
 }
 
 .intro-node-sm::after {
@@ -136,26 +152,40 @@
   background: var(--teal);
 }
 
+.on .intro-node-sm {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
 .title-paint {
   background-image: linear-gradient(rgba(176, 137, 79, 0.24), rgba(176, 137, 79, 0.24));
   background-repeat: no-repeat;
   background-position: 0 88%;
-  background-size: 100% 0.32em;
+  background-size: 0% 0.32em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  animation: subrayar 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+  transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0s) + 0.15s);
+}
+
+.on .title-paint {
+  background-size: 100% 0.32em;
 }
 
 .direct-card {
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--brass);
+  border-left: 3px solid var(--line);
   border-radius: 8px;
   background-color: var(--cloud);
   background-image: linear-gradient(var(--brass-50), var(--brass-50));
   background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s), border-left-color 0.4s ease var(--d, 0s);
+}
+
+.direct-card.on {
+  border-left-color: var(--brass);
   background-size: 100% 100%;
-  animation: pintar-laton 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d) both;
 }
 
 .direct-card .intro-node {
@@ -168,85 +198,19 @@
   width: calc(var(--sangria) - var(--spine) - 10px);
 }
 
-@keyframes llenar-columna {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+:host-context(.js-reveal) .contact-form.reveal-propio {
+  opacity: 0;
+  transform: translateX(40px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
-@keyframes prender {
-  0% {
-    background: var(--cloud);
-    border-color: var(--line-2);
-    transform: rotate(45deg) scale(1);
-  }
-  55% {
-    background: var(--brass);
-    border-color: var(--brass);
-    transform: rotate(45deg) scale(1.35);
-  }
-  100% {
-    transform: rotate(45deg) scale(1);
-  }
-}
-
-@keyframes prender-teal {
-  0% {
-    background: var(--cloud);
-    border-color: var(--line-2);
-    transform: rotate(45deg) scale(1);
-  }
-  55% {
-    background: var(--teal);
-    border-color: var(--teal);
-    transform: rotate(45deg) scale(1.35);
-  }
-  100% {
-    transform: rotate(45deg) scale(1);
-  }
-}
-
-@keyframes costilla {
-  from {
-    transform: rotate(-45deg) scaleX(0);
-  }
-  to {
-    transform: rotate(-45deg) scaleX(1);
-  }
-}
-
-@keyframes subrayar {
-  from {
-    background-size: 0% 0.32em;
-  }
-  to {
-    background-size: 100% 0.32em;
-  }
-}
-
-@keyframes pintar-teal {
-  from {
-    background-size: 0% 100%;
-    border-color: var(--line);
-  }
-  to {
-    background-size: 100% 100%;
-    border-color: var(--teal);
-  }
-}
-
-@keyframes pintar-laton {
-  from {
-    background-size: 0% 100%;
-    border-left-color: var(--line);
-  }
-  to {
-    background-size: 100% 100%;
-    border-left-color: var(--brass);
-  }
+:host-context(.js-reveal) .contact-form.reveal-propio.on {
+  opacity: 1;
+  transform: none;
 }
 
 .direct-label {
