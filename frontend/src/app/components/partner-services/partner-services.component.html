@@ -1,0 +1,34 @@
+@if (servicios().length > 0) {
+  <section class="partner" aria-labelledby="aliado-titulo">
+    <div class="container">
+      <header class="vb-lead partner-head">
+        <span class="vb-joint" aria-hidden="true"></span>
+        <span class="eyebrow">Con nuestro aliado Torres Asociados</span>
+        <h2 id="aliado-titulo" class="partner-title">Contabilidad y asesoría para tu negocio</h2>
+        <p class="partner-lead">
+          Tu sistema emite los comprobantes; Torres Asociados lleva tu contabilidad, tus impuestos y te asesora para
+          crecer, en Puerto Maldonado y Cusco.
+        </p>
+      </header>
+
+      <div class="partner-grid">
+        @for (servicio of servicios(); track servicio.slug) {
+          <article class="partner-card vb-pintable">
+            <span class="vb-paint" aria-hidden="true"></span>
+            <span class="vb-joint vb-joint-top" aria-hidden="true"></span>
+            <h3 class="partner-name">{{ servicio.nombre }}</h3>
+            <p class="partner-desc">{{ servicio.resumen }}</p>
+            @if (servicio.detalles.length > 0) {
+              <ul class="partner-list">
+                @for (detalle of servicio.detalles; track detalle) {
+                  <li>{{ detalle }}</li>
+                }
+              </ul>
+            }
+            <a [href]="servicio.url" target="_blank" rel="noopener" class="partner-link">Ver en Torres Asociados ↗</a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+}
