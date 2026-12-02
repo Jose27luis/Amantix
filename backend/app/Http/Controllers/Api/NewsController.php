@@ -73,6 +73,7 @@ class NewsController extends Controller
 
     public function update(UpdateNewsRequest $request, News $news, NewsService $servicio): JsonResponse
     {
+        $this->exigirPropia($news);
         $imagen = $request->file('imagen');
 
         $noticia = $servicio->actualizar(
@@ -88,9 +89,15 @@ class NewsController extends Controller
 
     public function destroy(Request $request, News $news, NewsService $servicio): Response
     {
+        $this->exigirPropia($news);
         $servicio->borrar($news, $this->autor($request));
 
         return response()->noContent();
+    }
+
+    private function exigirPropia(News $noticia): void
+    {
+        abort_if($noticia->esExterna(), 422, 'Esta noticia llega de Torres Asociados: se edita o retira desde su sitio y aquí se actualiza sola.');
     }
 
     private function autor(Request $request): User
