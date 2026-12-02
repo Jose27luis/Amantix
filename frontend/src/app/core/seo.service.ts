@@ -17,6 +17,7 @@ export interface DatosSeo {
   readonly publicado?: string | null;
   readonly modificado?: string | null;
   readonly indexar?: boolean;
+  readonly canonica?: string;
   readonly datosEstructurados?: Readonly<Record<string, unknown>> | null;
 }
 
@@ -53,7 +54,7 @@ export class SeoService {
     this.nombre('twitter:description', datos.descripcion);
     this.nombre('twitter:image', imagen);
 
-    this.canonica(url);
+    this.canonica(datos.canonica ?? url);
     this.estructurados(datos.datosEstructurados ?? null);
   }
 
