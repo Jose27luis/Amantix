@@ -11,7 +11,7 @@ import { ParamReuseStrategy } from './core/param-reuse.strategy';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })),
     { provide: RouteReuseStrategy, useClass: ParamReuseStrategy },
     provideClientHydration(),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor, apiOriginInterceptor])),
