@@ -23,15 +23,22 @@ abstract class ImageStore
 
     public function guardar(UploadedFile $archivo): array
     {
-        $extension = $this->detectarTipo($archivo);
-        $medidas = @getimagesize($archivo->getRealPath());
+        $contenido = file_get_contents($archivo->getRealPath());
+
+        return $this->guardarContenido($contenido === false ? '' : $contenido);
+    }
+
+    public function guardarContenido(string $contenido): array
+    {
+        $extension = $this->detectarTipo(substr($contenido, 0, 12));
+        $medidas = @getimagesizefromstring($contenido);
 
         if ($medidas === false || $medidas[0] < 200 || $medidas[1] < 200) {
             throw ValidationException::withMessages(['imagen' => 'La imagen debe medir al menos 200 × 200 px.']);
         }
 
         $nombre = Str::uuid()->toString().'.'.$extension;
-        $archivo->storeAs($this->carpeta(), $nombre, self::DISCO);
+        Storage::disk(self::DISCO)->put($this->ruta($nombre), $contenido);
 
         return [
             'archivo' => $nombre,
@@ -61,15 +68,8 @@ abstract class ImageStore
         return Storage::disk(self::DISCO)->path($this->ruta($nombre));
     }
 
-    private function detectarTipo(UploadedFile $archivo): string
+    private function detectarTipo(string $cabecera): string
     {
-        $manejador = fopen($archivo->getRealPath(), 'rb');
-        $cabecera = $manejador === false ? '' : (string) fread($manejador, 12);
-
-        if ($manejador !== false) {
-            fclose($manejador);
-        }
-
         foreach (self::FIRMAS as $extension => $firmas) {
             foreach ($firmas as $firma) {
                 if (str_starts_with($cabecera, $firma) && ($extension !== 'webp' || substr($cabecera, 8, 4) === 'WEBP')) {
