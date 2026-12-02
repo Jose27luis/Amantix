@@ -6,6 +6,7 @@ namespace App\Http\Resources;
 
 use App\Models\News;
 use App\Services\Images\SharePreviewRenderer;
+use App\Services\News\TorresNewsSync;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -34,6 +35,11 @@ class NewsResource extends JsonResource
             'titulo' => $noticia->titulo,
             'resumen' => $noticia->resumen,
             'contenido' => $this->when($this->conContenido, $noticia->contenido),
+            'contenido_html' => $this->when($this->conContenido, $noticia->contenido_html),
+            'fuente' => $noticia->esExterna() ? [
+                'nombre' => TorresNewsSync::NOMBRE,
+                'url' => $noticia->fuente_url,
+            ] : null,
             'imagen' => [
                 'url' => '/api/news/images/'.$noticia->imagen,
                 'ancho' => $noticia->imagen_ancho,
@@ -47,7 +53,7 @@ class NewsResource extends JsonResource
             'estado' => $noticia->estado->value,
             'publicada_en' => $noticia->publicada_en?->toIso8601String(),
             'actualizada_en' => $noticia->updated_at?->toIso8601String(),
-            'autor' => $noticia->autor?->nombre,
+            'autor' => $noticia->esExterna() ? TorresNewsSync::NOMBRE : $noticia->autor?->nombre,
         ];
     }
 }
