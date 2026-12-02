@@ -1,15 +1,7 @@
 import { DOCUMENT } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  NgZone,
-  afterNextRender,
-  inject,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, NgZone, afterNextRender, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SpineDirective } from '../../core/spine.directive';
 import { SeoService } from '../../core/seo.service';
 import { SiteGalleryComponent } from '../../components/site-gallery/site-gallery.component';
 import { PRODUCTS } from '../../data/products';
@@ -39,7 +31,7 @@ interface Paso {
 @Component({
   selector: 'app-nosotros',
   standalone: true,
-  imports: [RouterLink, SiteGalleryComponent],
+  imports: [RouterLink, SiteGalleryComponent, SpineDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './nosotros.component.html',
   styleUrl: './nosotros.component.css',
@@ -72,13 +64,13 @@ export class NosotrosComponent {
           pendiente = true;
           ventana.requestAnimationFrame(() => {
             pendiente = false;
-            this.actualizarColumna(ventana);
+            this.actualizarIndice(ventana);
           });
         };
 
         ventana.addEventListener('scroll', pedir, { passive: true });
         ventana.addEventListener('resize', pedir, { passive: true });
-        this.actualizarColumna(ventana);
+        this.actualizarIndice(ventana);
 
         destruir.onDestroy(() => {
           ventana.removeEventListener('scroll', pedir);
@@ -90,20 +82,7 @@ export class NosotrosComponent {
 
   private readonly documento = inject(DOCUMENT);
 
-  private readonly columna = viewChild.required<ElementRef<HTMLElement>>('columna');
-
-  private actualizarColumna(ventana: Window): void {
-    const columna = this.columna().nativeElement;
-    const linea = ventana.innerHeight * 0.55;
-    const caja = columna.getBoundingClientRect();
-    const avance = Math.min(1, Math.max(0, (linea - caja.top) / Math.max(1, caja.height)));
-
-    columna.style.setProperty('--avance', avance.toFixed(4));
-
-    columna.querySelectorAll<HTMLElement>('.node').forEach((nodo: HTMLElement) => {
-      nodo.classList.toggle('node-on', nodo.getBoundingClientRect().top < linea);
-    });
-
+  private actualizarIndice(ventana: Window): void {
     let actual = '';
     this.secciones.forEach((seccion: Seccion) => {
       const elemento = this.documento.getElementById(seccion.id);

@@ -42,16 +42,16 @@
   </div>
 </section>
 
-<div class="spine-wrap" #columna>
-  <div class="spine" aria-hidden="true">
-    <span class="spine-track"></span>
-    <span class="spine-fill"></span>
-    <span class="spine-head"></span>
+<div class="vb-wrap" appSpine>
+  <div class="vb-spine" aria-hidden="true">
+    <span class="vb-track"></span>
+    <span class="vb-fill"></span>
+    <span class="vb-head"></span>
   </div>
 
   <section class="story anchor" id="quienes-somos">
     <div class="container story-grid">
-      <span class="node" aria-hidden="true"></span>
+      <span class="vb-node" aria-hidden="true"></span>
       <div class="story-block reveal reveal-left">
         <span class="eyebrow">01 · Misión</span>
         <p>
@@ -71,7 +71,7 @@
 
   <section class="catalog anchor" id="que-hacemos">
     <div class="container">
-      <span class="node" aria-hidden="true"></span>
+      <span class="vb-node" aria-hidden="true"></span>
       <div class="section-head">
         <div>
           <span class="eyebrow">02 · Qué hacemos · {{ products.length }} sistemas</span>
@@ -94,7 +94,7 @@
 
   <section class="process anchor" id="como-trabajamos">
     <div class="container">
-      <span class="node node-dark" aria-hidden="true"></span>
+      <span class="vb-node vb-dark" aria-hidden="true"></span>
       <div class="section-head">
         <div>
           <span class="eyebrow">03 · Cómo trabajamos · {{ pasos.length }} pasos</span>
@@ -104,7 +104,7 @@
       <ol class="steps">
         @for (paso of pasos; track paso.titulo) {
           <li class="step reveal reveal-right" [style.transition-delay.ms]="80">
-            <span class="node node-sm node-dark" aria-hidden="true"></span>
+            <span class="vb-node vb-sm vb-inner vb-dark" aria-hidden="true"></span>
             <span class="step-number">{{ paso.numero }}</span>
             <div>
               <h3 class="step-title">{{ paso.titulo }}</h3>
@@ -118,7 +118,7 @@
 
   <section class="values anchor" id="valores">
     <div class="container">
-      <span class="node" aria-hidden="true"></span>
+      <span class="vb-node" aria-hidden="true"></span>
       <span class="eyebrow">04 · Valores</span>
       <div class="values-grid">
         @for (value of values; track value.title) {
