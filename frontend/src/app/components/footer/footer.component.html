@@ -44,8 +44,8 @@
 
     <div class="footer-col">
       <span class="footer-title">Contacto</span>
-      <a href="https://wa.me/51931110735" class="footer-link" target="_blank" rel="noopener">WhatsApp · 931 110 735</a>
-      <a href="mailto:jtecoluisgarciajoae@gmail.com" class="footer-link">jtecoluisgarciajoae&#64;gmail.com</a>
+      <a [href]="whatsapp" class="footer-link" target="_blank" rel="noopener">WhatsApp · {{ whatsappVisible }}</a>
+      <a [href]="'mailto:' + correo" class="footer-link">{{ correo }}</a>
       @for (perfil of redes; track perfil.red) {
         <a [href]="perfil.url" class="footer-link" target="_blank" rel="noopener">{{ perfil.nombre }} · {{ perfil.usuario }}</a>
       }

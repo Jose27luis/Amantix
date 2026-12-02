@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
 import { SiteGalleryComponent } from '../../components/site-gallery/site-gallery.component';
 import { PRODUCTS } from '../../data/products';
+import { WHATSAPP_URL } from '../../core/contact';
 
 interface Value {
   readonly title: string;
@@ -132,7 +133,7 @@ export class NosotrosComponent {
 
   protected readonly products = PRODUCTS;
 
-  protected readonly whatsapp = 'https://wa.me/51931110735';
+  protected readonly whatsapp = WHATSAPP_URL;
 
   protected readonly secciones: readonly Seccion[] = [
     { id: 'quienes-somos', nombre: 'Quiénes somos' },

@@ -7,6 +7,7 @@ import { Beneficio, PAGINAS_LOCALES, PaginaLocal } from '../../data/local-pages'
 import { PRODUCTS } from '../../data/products';
 import { Product } from '../../models/product.model';
 import { SITIO_URL, SeoService } from '../../core/seo.service';
+import { enlaceWhatsapp } from '../../core/contact';
 import { FaqListComponent } from '../../components/faq-list/faq-list.component';
 import { RubroIllustrationComponent } from '../../components/rubro-illustration/rubro-illustration.component';
 import { DemoSectionComponent } from '../../components/demo-section/demo-section.component';
@@ -59,7 +60,7 @@ export class LocalLandingComponent {
     this.fotos = toSignal(fotos$, { initialValue: [] });
     this.producto = PRODUCTS.find((item: Product) => item.slug === this.pagina.producto) ?? PRODUCTS[0];
     this.otras = PAGINAS_LOCALES.filter((item: PaginaLocal) => item.slug !== this.pagina.slug);
-    this.whatsapp = `https://wa.me/51931110735?text=${encodeURIComponent(`Hola, quiero información sobre ${this.pagina.servicio.toLowerCase()} en ${this.pagina.lugar}.`)}`;
+    this.whatsapp = enlaceWhatsapp(`Hola, quiero información sobre ${this.pagina.servicio.toLowerCase()} en ${this.pagina.lugar}.`);
 
     if (encontrada) {
       this.aplicarSeo(encontrada);

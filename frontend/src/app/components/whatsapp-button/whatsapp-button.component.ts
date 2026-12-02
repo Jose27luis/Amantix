@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { WHATSAPP_URL } from '../../core/contact';
 
 @Component({
   selector: 'app-whatsapp-button',
@@ -8,5 +9,5 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './whatsapp-button.component.css',
 })
 export class WhatsappButtonComponent {
-  protected readonly href = 'https://wa.me/51931110735';
+  protected readonly href = WHATSAPP_URL;
 }

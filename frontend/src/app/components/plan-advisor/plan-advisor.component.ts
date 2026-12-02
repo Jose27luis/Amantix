@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BillingPeriod, MESES_COBRADOS_AL_ANIO, PLANES, Plan, precioPlan } from '../../data/plans';
+import { enlaceWhatsapp } from '../../core/contact';
 
 type Rubro = 'tienda' | 'restaurante' | 'agente' | 'farmacia' | 'hotel';
 
@@ -55,10 +56,9 @@ export class PlanAdvisorComponent {
     return `${base} y ${this.sistemas() === 2 ? 'un sistema más' : 'los demás sistemas de Amantix'}, en una sola cuenta.`;
   });
 
-  protected readonly mensajeWhatsapp = computed(
-    () =>
-      `https://wa.me/51931110735?text=${encodeURIComponent(
-        `Hola, me interesa el plan ${this.plan().name} (${this.periodo()}) para mi ${RUBROS.find((item) => item.valor === this.rubro())?.etiqueta.toLowerCase() ?? 'negocio'}.`,
-      )}`,
+  protected readonly mensajeWhatsapp = computed(() =>
+    enlaceWhatsapp(
+      `Hola, me interesa el plan ${this.plan().name} (${this.periodo()}) para mi ${RUBROS.find((item) => item.valor === this.rubro())?.etiqueta.toLowerCase() ?? 'negocio'}.`,
+    ),
   );
 }
