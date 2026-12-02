@@ -13,42 +13,44 @@
   </div>
 </section>
 
-<div class="vb-wrap list" appSpine>
-  <div class="vb-spine" aria-hidden="true">
-    <span class="vb-track"></span>
-    <span class="vb-fill"></span>
-    <span class="vb-head"></span>
-  </div>
+<section class="list">
+  <div class="container list-inner">
+    <svg class="spine-svg" aria-hidden="true">
+      <defs>
+        <mask id="vertebras-productos" maskUnits="userSpaceOnUse" x="-200" y="-200" width="4000" height="6000">
+          <path class="spine-mask" />
+        </mask>
+      </defs>
+      <path class="spine-track" />
+      <path class="spine-fill" mask="url(#vertebras-productos)" />
+    </svg>
 
-  <div class="container">
     <header class="list-head">
-      <span class="vb-node" aria-hidden="true"></span>
+      <span class="joint joint-start" aria-hidden="true"></span>
       <span class="eyebrow">El catálogo · elige tu sistema</span>
       <h2 class="list-title">Un sistema para cada parte de tu negocio</h2>
     </header>
 
     <div class="cards">
       @for (product of products; track product.slug) {
-        <article class="credential reveal reveal-right">
-          <span class="vb-node vb-inner" aria-hidden="true"></span>
-          <div class="credential-body">
-            <header class="credential-head">
-              <span class="credential-code">{{ product.code }}</span>
-            </header>
-            <h2 class="credential-name">{{ product.name }}</h2>
-            <p class="credential-desc">{{ product.shortDescription }}</p>
-            <div class="credential-actions">
-              <a [routerLink]="['/productos', product.slug]" class="btn btn-ghost">Ver detalle</a>
-              <a [href]="product.productionUrl" target="_blank" rel="noopener" class="credential-link">Ir al sistema ↗</a>
-            </div>
-          </div>
+        <article class="credential">
+          <span class="joint" aria-hidden="true"></span>
+          <header class="credential-head">
+            <span class="credential-code">{{ product.code }}</span>
+          </header>
+          <h2 class="credential-name">{{ product.name }}</h2>
+          <p class="credential-desc">{{ product.shortDescription }}</p>
           <div class="credential-media">
             <img [src]="product.image" [alt]="product.name" width="900" height="491" loading="lazy" />
+          </div>
+          <div class="credential-actions">
+            <a [routerLink]="['/productos', product.slug]" class="btn btn-ghost">Ver detalle</a>
+            <a [href]="product.productionUrl" target="_blank" rel="noopener" class="credential-link">Ir al sistema ↗</a>
           </div>
         </article>
       }
     </div>
   </div>
-</div>
+</section>
 
 <app-local-solutions />
