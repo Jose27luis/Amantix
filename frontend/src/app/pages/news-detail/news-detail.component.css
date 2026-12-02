@@ -114,6 +114,30 @@
   gap: 7px;
 }
 
+.meta-source {
+  color: var(--brass);
+  text-decoration: none;
+}
+
+.meta-source:hover {
+  color: var(--brass-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.source-note {
+  margin: 32px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--slate);
+}
+
+.source-note a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
 .quick-share {
   display: flex;
   flex-wrap: wrap;

@@ -44,6 +44,11 @@
               <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 3v4l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
               {{ minutosLectura(noticia) }} min de lectura
             </span>
+            @if (noticia.fuente; as fuente) {
+              <a class="meta-item meta-source" [href]="fuente.url" target="_blank" rel="noopener">
+                Fuente: {{ fuente.nombre }} ↗
+              </a>
+            }
           </div>
           <div class="quick-share" aria-label="Compartir">
             <a [href]="enlaceWhatsapp(noticia)" target="_blank" rel="noopener" class="qs qs-whatsapp">
@@ -72,7 +77,17 @@
         </figure>
 
         <div class="text">
-          <app-news-content [contenido]="noticia.contenido ?? ''" />
+          @if (noticia.contenido_html) {
+            <app-news-html [html]="noticia.contenido_html" />
+            @if (noticia.fuente; as fuente) {
+              <p class="source-note">
+                Publicado originalmente por
+                <a [href]="fuente.url" target="_blank" rel="noopener">{{ fuente.nombre }} ↗</a>
+              </p>
+            }
+          } @else {
+            <app-news-content [contenido]="noticia.contenido ?? ''" />
+          }
 
           <app-news-share [url]="sitio + '/noticias/' + noticia.slug" [titulo]="noticia.titulo" />
 

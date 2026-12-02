@@ -8,6 +8,7 @@ import { DetalleNoticia, Noticia } from '../../news/news.models';
 import { fechaNoticia } from '../../news/news-text';
 import { SITIO_URL, SeoService } from '../../core/seo.service';
 import { NewsContentComponent } from '../../components/news-content/news-content.component';
+import { NewsHtmlComponent } from '../../components/news-html/news-html.component';
 import { NewsShareComponent } from '../../components/news-share/news-share.component';
 import { NewsCardComponent } from '../../components/news-card/news-card.component';
 import { ShareButtonComponent } from '../../components/share-button/share-button.component';
@@ -26,6 +27,7 @@ type Estado =
   imports: [
     RouterLink,
     NewsContentComponent,
+    NewsHtmlComponent,
     NewsShareComponent,
     NewsCardComponent,
     ShareButtonComponent,
@@ -97,6 +99,7 @@ export class NewsDetailComponent {
       tipo: 'article',
       publicado: noticia.publicada_en,
       modificado: noticia.actualizada_en,
+      canonica: noticia.fuente?.url,
       datosEstructurados: {
         '@context': 'https://schema.org',
         '@type': 'NewsArticle',
@@ -105,9 +108,11 @@ export class NewsDetailComponent {
         image: [SITIO_URL + noticia.imagen.url],
         datePublished: noticia.publicada_en,
         dateModified: noticia.actualizada_en,
-        mainEntityOfPage: url,
+        mainEntityOfPage: noticia.fuente?.url ?? url,
         inLanguage: 'es-PE',
-        author: { '@type': 'Organization', name: 'Amantix', url: `${SITIO_URL}/` },
+        author: noticia.fuente
+          ? { '@type': 'Organization', name: noticia.fuente.nombre, url: new URL(noticia.fuente.url).origin + '/' }
+          : { '@type': 'Organization', name: 'Amantix', url: `${SITIO_URL}/` },
         publisher: organizacion,
       },
     });
