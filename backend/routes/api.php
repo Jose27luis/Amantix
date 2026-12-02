@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\PublicLeadController;
 use App\Http\Controllers\Api\PublicNewsController;
 use App\Http\Controllers\Api\PublicProductController;
 use App\Http\Controllers\Api\PublicSiteController;
+use App\Http\Controllers\Api\SharedServicesController;
 use App\Http\Controllers\Api\SiteImageController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\TicketController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('products', [PublicProductController::class, 'index']);
+Route::get('v1/servicios', [SharedServicesController::class, 'index'])->middleware('throttle:60,1');
 Route::get('plans', [PlanController::class, 'index']);
 Route::get('site-images', [PublicSiteController::class, 'imagenes']);
 Route::get('site-images/files/{archivo}', [PublicSiteController::class, 'archivo']);
