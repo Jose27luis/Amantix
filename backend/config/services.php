@@ -42,6 +42,11 @@ return [
         'serie_boleta' => env('PRO8_SERIE_BOLETA', 'B001'),
     ],
 
+    'torres' => [
+        'url' => env('TORRES_URL', 'https://torresasociados.pe/api/v1'),
+        'token' => env('TORRES_TOKEN_EXPORTACION'),
+    ],
+
     'cobranza' => [
         'dias_anticipacion' => (int) env('COBRANZA_DIAS_ANTICIPACION', 3),
     ],
