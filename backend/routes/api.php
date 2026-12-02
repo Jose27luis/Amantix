@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\LeadConversionController;
 use App\Http\Controllers\Api\LeadNoteController;
 use App\Http\Controllers\Api\NewsController;
+use App\Http\Controllers\Api\PartnerServicesController;
 use App\Http\Controllers\Api\PaymentAccountController;
 use App\Http\Controllers\Api\PaymentCaptureController;
 use App\Http\Controllers\Api\PlanController;
@@ -34,6 +35,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('products', [PublicProductController::class, 'index']);
 Route::get('v1/servicios', [SharedServicesController::class, 'index'])->middleware('throttle:60,1');
+Route::get('partners/torres/services', [PartnerServicesController::class, 'torres']);
 Route::get('plans', [PlanController::class, 'index']);
 Route::get('site-images', [PublicSiteController::class, 'imagenes']);
 Route::get('site-images/files/{archivo}', [PublicSiteController::class, 'archivo']);
