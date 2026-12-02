@@ -24,7 +24,7 @@
     <ul class="toc-list">
       @for (seccion of secciones; track seccion.id) {
         <li>
-          <a routerLink="/nosotros" [fragment]="seccion.id" class="toc-link">{{ seccion.nombre }}</a>
+          <a [href]="'/nosotros#' + seccion.id" class="toc-link" (click)="irA($event, seccion.id)">{{ seccion.nombre }}</a>
         </li>
       }
     </ul>

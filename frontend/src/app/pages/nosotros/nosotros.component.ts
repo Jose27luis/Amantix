@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
@@ -41,6 +42,22 @@ export class NosotrosComponent {
         'Amantix nació en Puerto Maldonado para crear sistemas que cuadren, cumplan con SUNAT y no fallen cuando hay dinero de por medio.',
       ruta: '/nosotros',
     });
+  }
+
+  private readonly documento = inject(DOCUMENT);
+
+  protected irA(evento: MouseEvent, id: string): void {
+    const destino = this.documento.getElementById(id);
+    const ventana = this.documento.defaultView;
+
+    if (destino === null || ventana === null) {
+      return;
+    }
+
+    evento.preventDefault();
+    const sinMovimiento = ventana.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    destino.scrollIntoView({ behavior: sinMovimiento ? 'auto' : 'smooth', block: 'start' });
+    ventana.history.replaceState(ventana.history.state, '', `/nosotros#${id}`);
   }
 
   protected readonly products = PRODUCTS;
