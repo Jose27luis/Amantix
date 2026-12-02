@@ -49,7 +49,7 @@ class SitemapController extends Controller
             ];
         }
 
-        foreach (News::query()->publicadas()->orderByDesc('publicada_en')->get(['slug', 'updated_at']) as $noticia) {
+        foreach (News::query()->publicadas()->whereNull('fuente')->orderByDesc('publicada_en')->get(['slug', 'updated_at']) as $noticia) {
             $entradas[] = [
                 'loc' => $base.'/noticias/'.$noticia->slug,
                 'lastmod' => $noticia->updated_at?->toDateString(),
