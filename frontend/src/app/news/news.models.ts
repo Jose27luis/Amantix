@@ -6,12 +6,19 @@ export interface ImagenNoticia {
   readonly alto: number;
 }
 
+export interface FuenteNoticia {
+  readonly nombre: string;
+  readonly url: string;
+}
+
 export interface Noticia {
   readonly id: number;
   readonly slug: string;
   readonly titulo: string;
   readonly resumen: string;
   readonly contenido?: string;
+  readonly contenido_html?: string | null;
+  readonly fuente: FuenteNoticia | null;
   readonly imagen: ImagenNoticia;
   readonly imagen_compartir: ImagenNoticia;
   readonly estado: EstadoNoticia;
