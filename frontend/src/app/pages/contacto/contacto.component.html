@@ -1,26 +1,43 @@
 <section class="contact">
   <div class="container contact-grid">
-    <div class="contact-intro reveal reveal-left">
-      <span class="eyebrow">Contacto</span>
-      <h1 class="contact-title">Cuéntanos qué necesita tu negocio.</h1>
-      <p class="contact-lead">
-        Te respondemos el mismo día. Cuéntanos qué sistema te interesa y coordinamos una demo sin compromiso.
-      </p>
+    <div class="contact-intro">
+      <div class="intro-spine" aria-hidden="true">
+        <span class="intro-track"></span>
+        <span class="intro-fill"></span>
+      </div>
+
+      <div class="intro-vert" style="--d: 0.3s">
+        <span class="intro-node" aria-hidden="true"></span>
+        <span class="eyebrow">Contacto</span>
+        <h1 class="contact-title"><span class="title-paint">Cuéntanos qué necesita tu negocio.</span></h1>
+      </div>
+
+      <div class="intro-vert" style="--d: 0.85s">
+        <span class="intro-node" aria-hidden="true"></span>
+        <p class="contact-lead">
+          Te respondemos el mismo día. Cuéntanos qué sistema te interesa y coordinamos una demo sin compromiso.
+        </p>
+      </div>
 
       <ul class="trust-list">
-        <li><span class="trust-tag">Solo pedimos los datos necesarios</span></li>
-        <li><span class="trust-tag">Envío cifrado HTTPS</span></li>
-        <li><span class="trust-tag">Respuesta el mismo día</span></li>
+        @for (garantia of garantias; track garantia; let i = $index) {
+          <li class="intro-vert" [style.--d]="1.3 + i * 0.3 + 's'">
+            <span class="intro-node intro-node-sm" aria-hidden="true"></span>
+            <span class="trust-tag">{{ garantia }}</span>
+          </li>
+        }
       </ul>
 
       <div class="contact-direct">
-        <div>
+        <div class="intro-vert direct-card" style="--d: 2.3s">
+          <span class="intro-node" aria-hidden="true"></span>
           <span class="direct-label">WhatsApp</span>
-          <a href="https://wa.me/51931110735" target="_blank" rel="noopener" class="direct-value">931 110 735</a>
+          <a [href]="whatsapp" target="_blank" rel="noopener" class="direct-value">{{ whatsappVisible }}</a>
         </div>
-        <div>
+        <div class="intro-vert direct-card" style="--d: 2.6s">
+          <span class="intro-node" aria-hidden="true"></span>
           <span class="direct-label">Correo</span>
-          <a href="mailto:jtecoluisgarciajoae@gmail.com" class="direct-value">jtecoluisgarciajoae&#64;gmail.com</a>
+          <a [href]="'mailto:' + correo" class="direct-value">{{ correo }}</a>
         </div>
       </div>
     </div>

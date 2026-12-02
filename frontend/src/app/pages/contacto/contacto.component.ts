@@ -8,6 +8,7 @@ import { LeadService, UNDECIDED_PRODUCT } from '../../services/lead.service';
 import { ApiValidationError, Lead } from '../../models/lead.model';
 import { PRODUCTS } from '../../data/products';
 import { SeoService } from '../../core/seo.service';
+import { CORREO, WHATSAPP_URL, WHATSAPP_VISIBLE } from '../../core/contact';
 
 interface ProductOption {
   readonly value: string;
@@ -100,6 +101,16 @@ export class ContactoComponent {
   });
 
   protected readonly totalPasos = 5;
+
+  protected readonly whatsapp = WHATSAPP_URL;
+  protected readonly whatsappVisible = WHATSAPP_VISIBLE;
+  protected readonly correo = CORREO;
+
+  protected readonly garantias: readonly string[] = [
+    'Solo pedimos los datos necesarios',
+    'Envío cifrado HTTPS',
+    'Respuesta el mismo día',
+  ];
 
   protected submit(): void {
     if (this.form.invalid) {
