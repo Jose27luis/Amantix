@@ -71,8 +71,8 @@ function conectar(lienzo: HTMLElement, destruir: DestroyRef): void {
   const { svg, trazos } = crearSvg(lienzo.ownerDocument);
   lienzo.prepend(svg);
 
-  const vertebras = Array.from(lienzo.querySelectorAll<HTMLElement>('.vb-joint'));
-  let acumulados: readonly number[] = vertebras.map(() => 0);
+  let vertebras: readonly HTMLElement[] = [];
+  let acumulados: readonly number[] = [];
   let encendidas = 0;
 
   const centro = (elemento: HTMLElement, marco: DOMRect): Punto => {
@@ -104,6 +104,13 @@ function conectar(lienzo: HTMLElement, destruir: DestroyRef): void {
   };
 
   const construir = (): void => {
+    const actuales = Array.from(lienzo.querySelectorAll<HTMLElement>('.vb-joint'));
+
+    if (actuales.length !== vertebras.length || actuales.some((vertebra: HTMLElement, indice: number) => vertebra !== vertebras[indice])) {
+      encendidas = actuales.filter((vertebra: HTMLElement) => vertebra.classList.contains('on')).length;
+      vertebras = actuales;
+    }
+
     const marco = lienzo.getBoundingClientRect();
     const puntos = vertebras.map((vertebra: HTMLElement) => centro(vertebra, marco));
 
@@ -158,15 +165,13 @@ function conectar(lienzo: HTMLElement, destruir: DestroyRef): void {
     svg.style.setProperty('--duracion', `${duracion.toFixed(2)}s`);
     svg.style.setProperty('--dibujado', `${hasta.toFixed(1)}px`);
 
-    if (objetivo > encendidas) {
-      for (let indice = encendidas; indice < objetivo; indice++) {
-        encender(vertebras[indice], (largoHasta(indice + 1) - desde) / ritmo, true);
+    vertebras.forEach((vertebra: HTMLElement, indice: number) => {
+      const encendida = indice < objetivo;
+
+      if (vertebra.classList.contains('on') !== encendida) {
+        encender(vertebra, Math.abs(largoHasta(indice + 1) - desde) / ritmo, encendida);
       }
-    } else {
-      for (let indice = objetivo; indice < encendidas; indice++) {
-        encender(vertebras[indice], (desde - largoHasta(indice + 1)) / ritmo, false);
-      }
-    }
+    });
 
     encendidas = objetivo;
   };
