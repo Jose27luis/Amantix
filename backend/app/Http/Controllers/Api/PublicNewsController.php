@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class PublicNewsController extends Controller
 {
-    private const POR_PAGINA = 9;
+    private const POR_PAGINA = 12;
 
     public function index(Request $request): JsonResponse
     {
