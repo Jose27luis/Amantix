@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, map, merge, startWith } from 'rxjs';
 import { LeadService, UNDECIDED_PRODUCT } from '../../services/lead.service';
 import { ApiValidationError, Lead } from '../../models/lead.model';
 import { PRODUCTS } from '../../data/products';
@@ -11,6 +12,25 @@ import { SeoService } from '../../core/seo.service';
 interface ProductOption {
   readonly value: string;
   readonly label: string;
+}
+
+interface AvanceFormulario {
+  readonly name: boolean;
+  readonly extra: boolean;
+  readonly company: boolean;
+  readonly phone: boolean;
+  readonly email: boolean;
+  readonly productInterest: boolean;
+  readonly message: boolean;
+  readonly listo: boolean;
+}
+
+function lleno(control: AbstractControl<string>): boolean {
+  return control.value.trim() !== '';
+}
+
+function completo(control: AbstractControl<string>): boolean {
+  return control.valid && lleno(control);
 }
 
 @Component({
@@ -52,6 +72,34 @@ export class ContactoComponent {
     message: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(3000)]],
     website: [''],
   });
+
+  protected readonly avance = toSignal(
+    merge(this.form.valueChanges, this.form.statusChanges).pipe(
+      startWith(null),
+      map((): AvanceFormulario => {
+        const { name, company, phone, email, productInterest, message } = this.form.controls;
+
+        return {
+          name: completo(name),
+          extra: (lleno(company) || lleno(phone)) && company.valid && phone.valid,
+          company: completo(company),
+          phone: completo(phone),
+          email: completo(email),
+          productInterest: completo(productInterest),
+          message: completo(message),
+          listo: this.form.valid,
+        };
+      }),
+    ),
+    { requireSync: true },
+  );
+
+  protected readonly completados = computed((): number => {
+    const actual = this.avance();
+    return [actual.name, actual.extra, actual.email, actual.productInterest, actual.message].filter(Boolean).length;
+  });
+
+  protected readonly totalPasos = 5;
 
   protected submit(): void {
     if (this.form.invalid) {
