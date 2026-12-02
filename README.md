@@ -1084,6 +1084,15 @@ Publicar en redes:
 
 No hay conexión directa por API con Meta ni LinkedIn: exige una página de empresa con la app verificada por Meta y reconectar LinkedIn cada 60 días. Así se publica desde la propia cuenta, sin permisos.
 
+Noticias de Torres Asociados:
+
+- Llegan solas desde el sitio de Torres Asociados cada 15 minutos, más una revisión completa cada madrugada. Salen en /noticias junto a las propias.
+- Cada una lleva "Fuente: Torres Asociados" con el enlace al original, y la dirección canónica apunta a Torres para que Google no la tome como copia. No entran al sitemap.
+- Se editan o retiran en Torres; aquí se actualizan o desaparecen en la siguiente pasada. El panel no deja editarlas ni borrarlas.
+- El texto llega con formato (cuadros, tablas, listas). Se limpia antes de guardarlo: solo pasan las etiquetas de texto y las clases `tn-`, y se quitan los emojis.
+- La imagen se descarga y se guarda aquí, igual que las del panel.
+- La clave va en `TORRES_TOKEN_EXPORTACION` del `.env` del backend.
+
 ---
 
 ## 13. Buscadores (SEO)
