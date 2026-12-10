@@ -30,26 +30,56 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: 'Comprobantes conectados a SUNAT',
         description:
-          'Emite y consulta facturas, boletas y notas; descarga XML y PDF, y valida en lote. El estado de cada comprobante se sincroniza con SUNAT en producción.',
-        image: '/productos/facturador/facturador-comprobantes.png',
+          'Consulta tus facturas, boletas y notas en una sola lista, con el estado de cada una ante SUNAT. Descarga el XML, el PDF y la constancia (CDR) con un clic.',
+        image: '/productos/facturador/facturador-comprobantes.webp',
       },
       {
-        title: 'SIRE — registro de compras y ventas',
+        title: 'Emite una factura en segundos',
         description:
-          'Importa el XML descargado desde SUNAT y crea los productos en el catálogo automáticamente, con base imponible e IGV calculados.',
-        image: '/productos/facturador/facturador-sire.png',
+          'Elige el tipo de comprobante y la serie, busca al cliente por nombre, DNI o RUC y agrega los productos. El sistema calcula el IGV y los totales por ti.',
+        image: '/productos/facturador/facturador-emitir.webp',
       },
       {
         title: 'Punto de venta ágil',
         description:
-          'Vende por categorías, arma el carrito, cambia de moneda y cobra en segundos. Pensado para mostrador y atención rápida.',
-        image: '/productos/facturador/facturador-pos.png',
+          'Vende por categorías o con lector de código de barras, arma el carrito y cobra en segundos. Pensado para el mostrador y la atención rápida.',
+        image: '/productos/facturador/facturador-pos.webp',
       },
       {
-        title: 'Módulo de hotel y recepción',
+        title: 'Productos e inventario',
         description:
-          'Vista general de recepción: ocupación, check-in y check-out, estados de habitación e ingresos del día. Un sistema para varios giros de negocio.',
-        image: '/productos/facturador/facturador-hotel.png',
+          'Tu catálogo con código interno, código de barras, stock por almacén y precio de venta. Importa y exporta tus productos desde Excel.',
+        image: '/productos/facturador/facturador-productos.webp',
+      },
+      {
+        title: 'Guías de remisión electrónicas',
+        description:
+          'Arma la guía con el motivo y la fecha de traslado, el punto de partida y de llegada, el conductor y el vehículo, lista para enviar a SUNAT.',
+        image: '/productos/facturador/facturador-guia.webp',
+      },
+      {
+        title: 'Compras y proveedores',
+        description:
+          'Registra las facturas de tus proveedores, controla lo que falta pagar y genera la guía desde la misma compra.',
+        image: '/productos/facturador/facturador-compras.webp',
+      },
+      {
+        title: 'Tu cartera de clientes',
+        description:
+          'Clientes con DNI o RUC, siempre a mano al momento de vender. Impórtalos desde Excel o créalos mientras emites.',
+        image: '/productos/facturador/facturador-clientes.webp',
+      },
+      {
+        title: 'SIRE de ventas',
+        description:
+          'Pide a SUNAT la propuesta del periodo, compárala con los comprobantes que emitiste y acéptala desde el sistema.',
+        image: '/productos/facturador/facturador-sire.webp',
+      },
+      {
+        title: 'Reportes para decidir',
+        description:
+          'Reportes de ventas, compras, clientes, productos, cotizaciones, comisiones y guías, listos para revisar o descargar.',
+        image: '/productos/facturador/facturador-reportes.webp',
       },
     ],
     faqs: [
