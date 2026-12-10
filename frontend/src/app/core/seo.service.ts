@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 
 export const SITIO_URL = 'https://amantix.pe';
 export const SITIO_NOMBRE = 'Amantix';
-const IMAGEN_POR_DEFECTO = `${SITIO_URL}/amantix-marca.png`;
+const IMAGEN_POR_DEFECTO = `${SITIO_URL}/amantix-marca.jpg`;
 
 export interface DatosSeo {
   readonly titulo: string;

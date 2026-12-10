@@ -72,7 +72,7 @@ export const PAGINAS_LOCALES: readonly PaginaLocal[] = [
         respuesta: 'Los planes empiezan en S/ 80 al mes e incluyen soporte por WhatsApp.',
       },
     ],
-    imagen: '/productos/prod-facturador.png',
+    imagen: '/productos/prod-facturador.webp',
     ilustracion: 'facturacion',
   },
   {
@@ -115,7 +115,7 @@ export const PAGINAS_LOCALES: readonly PaginaLocal[] = [
         respuesta: 'Sí. Al cerrar la cuenta eliges boleta o factura y el comprobante se envía a SUNAT.',
       },
     ],
-    imagen: '/productos/prod-restaurante.png',
+    imagen: '/productos/prod-restaurante.webp',
     ilustracion: 'restaurante',
   },
   {
@@ -158,7 +158,7 @@ export const PAGINAS_LOCALES: readonly PaginaLocal[] = [
         respuesta: 'Sí. Cada empresa trabaja con su propia base de datos aislada.',
       },
     ],
-    imagen: '/productos/prod-agente.png',
+    imagen: '/productos/prod-agente.webp',
     ilustracion: 'agente',
   },
   {
@@ -201,7 +201,7 @@ export const PAGINAS_LOCALES: readonly PaginaLocal[] = [
         respuesta: 'Los planes empiezan en S/ 80 al mes e incluyen soporte por WhatsApp.',
       },
     ],
-    imagen: '/productos/prod-facturador.png',
+    imagen: '/productos/prod-facturador.webp',
     ilustracion: 'farmacia',
   },
 ];
