@@ -260,79 +260,156 @@
   color: var(--cloud);
 }
 
-.showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.showcase-card {
+.showcase-list {
   display: flex;
   flex-direction: column;
+  gap: clamp(72px, 9vw, 120px);
+  margin-top: 24px;
+}
+
+.showcase-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.showcase-reverse {
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+
+.showcase-reverse .showcase-media {
+  order: 2;
+}
+
+.showcase-media {
+  position: relative;
+  perspective: 1600px;
+}
+
+.showcase-glow {
+  position: absolute;
+  inset: 12% -4% -8% 8%;
+  border-radius: 28px;
+  background: radial-gradient(120% 120% at 20% 20%, var(--brass-50), rgba(176, 137, 79, 0.28) 55%, transparent 75%);
+  filter: blur(6px);
+  transform: rotate(-2deg);
+  z-index: 0;
+}
+
+.showcase-reverse .showcase-glow {
+  inset: 12% 8% -8% -4%;
+  transform: rotate(2deg);
+}
+
+.showcase-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
   background: var(--cloud);
-  text-align: left;
   font: inherit;
-  color: inherit;
   cursor: zoom-in;
-  box-shadow: 0 14px 36px rgba(15, 29, 46, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 30px 60px rgba(15, 29, 46, 0.18), 0 8px 18px rgba(15, 29, 46, 0.08);
+  transform: rotateY(-5deg) rotateX(2deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease;
 }
 
-.showcase-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--brass);
-  box-shadow: 0 22px 48px rgba(15, 29, 46, 0.16);
+.showcase-reverse .showcase-frame {
+  transform: rotateY(5deg) rotateX(2deg);
 }
 
-.showcase-media {
-  display: block;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #f1f3f5;
-  border-bottom: 1px solid var(--line);
+.showcase-row:hover .showcase-frame {
+  transform: none;
+  box-shadow: 0 40px 80px rgba(15, 29, 46, 0.22), 0 10px 24px rgba(15, 29, 46, 0.1);
 }
 
-.showcase-media img {
+.showcase-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: var(--ink);
+}
+
+.showcase-url {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--line-2);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.showcase-frame img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-  transition: transform 0.5s ease;
-}
-
-.showcase-card:hover .showcase-media img {
-  transform: scale(1.04);
+  height: auto;
 }
 
 .showcase-copy {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 22px 24px 26px;
+  align-items: flex-start;
+  gap: 12px;
 }
 
-.showcase-index {
+.showcase-number {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  font-size: clamp(3.4rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--brass);
+  opacity: 0.85;
+}
+
+.showcase-group {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--brass-dark);
+  background: var(--brass-50);
+  padding: 5px 12px;
+  border-radius: 999px;
 }
 
 .showcase-name {
-  font-size: 1.25rem;
-  font-weight: 700;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
 }
 
 .showcase-text {
+  margin: 0;
   color: var(--slate);
-  font-size: 0.98rem;
-  line-height: 1.55;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.showcase-more {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  border-bottom: 2px solid var(--brass);
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.showcase-more:hover {
+  color: var(--brass-dark);
 }
 
 .viewer {
@@ -478,8 +555,17 @@
   .feature-grid {
     grid-template-columns: 1fr;
   }
-  .showcase-grid {
+  .showcase-row,
+  .showcase-reverse {
     grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .showcase-reverse .showcase-media {
+    order: 0;
+  }
+  .showcase-frame,
+  .showcase-reverse .showcase-frame {
+    transform: none;
   }
   .viewer-foot {
     flex-direction: column;

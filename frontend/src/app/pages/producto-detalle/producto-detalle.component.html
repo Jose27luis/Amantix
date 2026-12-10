@@ -114,20 +114,31 @@
         </div>
       }
 
-      <div class="showcase-grid">
-        @for (shot of visibles(); track shot.image) {
-          <button type="button" class="showcase-card" (click)="abrir($index)">
-            <span class="showcase-media">
-              <img [src]="shot.image" [alt]="shot.title" loading="lazy" />
-            </span>
-            <span class="showcase-copy">
+      <div class="showcase-list">
+        @for (shot of visibles(); track shot.image; let impar = $odd) {
+          <article class="showcase-row" [class.showcase-reverse]="impar">
+            <div class="showcase-media reveal" [class.reveal-left]="!impar" [class.reveal-right]="impar">
+              <span class="showcase-glow" aria-hidden="true"></span>
+              <button type="button" class="showcase-frame" (click)="abrir($index)" [attr.aria-label]="'Ver en grande: ' + shot.title">
+                <span class="showcase-bar" aria-hidden="true">
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                  <span class="showcase-url">{{ host }}</span>
+                </span>
+                <img [src]="shot.image" [alt]="shot.title" [attr.width]="shot.width" [attr.height]="shot.height" loading="lazy" />
+              </button>
+            </div>
+            <div class="showcase-copy reveal" [class.reveal-right]="!impar" [class.reveal-left]="impar">
+              <span class="showcase-number" aria-hidden="true">{{ $index + 1 < 10 ? '0' : '' }}{{ $index + 1 }}</span>
               @if (shot.group) {
-                <span class="showcase-index">{{ shot.group }}</span>
+                <span class="showcase-group">{{ shot.group }}</span>
               }
-              <span class="showcase-name">{{ shot.title }}</span>
-              <span class="showcase-text">{{ shot.description }}</span>
-            </span>
-          </button>
+              <h3 class="showcase-name">{{ shot.title }}</h3>
+              <p class="showcase-text">{{ shot.description }}</p>
+              <button type="button" class="showcase-more" (click)="abrir($index)">Ver pantalla completa →</button>
+            </div>
+          </article>
         }
       </div>
     </div>
