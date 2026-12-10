@@ -11,7 +11,7 @@ export const PRODUCTS: readonly Product[] = [
     description:
       'Sistema de facturación electrónica integral para Perú, conectado a SUNAT. Cada empresa opera con su propio RUC y base de datos aislada.',
     image: '/productos/prod-facturador.webp',
-    heroImage: '/productos/facturador/facturador-hero.png',
+    heroImage: '/productos/facturador/facturador-hero.webp',
     features: [
       {
         title: 'Comprobantes y guías',

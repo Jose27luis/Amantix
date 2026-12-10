@@ -39,16 +39,10 @@
 }
 
 .demo-lead {
-  margin: 0 0 14px;
+  margin: 0 0 24px;
   font-size: 1.05rem;
   line-height: 1.65;
   color: var(--line-2);
-}
-
-.demo-note {
-  margin: 0 0 24px;
-  font-size: 0.85rem;
-  color: var(--teal-light);
 }
 
 @media (max-width: 1000px) {
