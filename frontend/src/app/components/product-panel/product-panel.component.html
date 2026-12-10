@@ -1,0 +1,50 @@
+<section class="panel" aria-labelledby="panel-titulo">
+  <div class="panel-inner">
+    <div class="panel-copy reveal">
+      <p class="panel-kicker">Tu negocio en números</p>
+      <h2 id="panel-titulo" class="panel-title">Así ves tu negocio en {{ nombre() }}</h2>
+      <p class="panel-lead">El panel junta tus ventas, tus cobros y tus productos en un solo lugar. Elige qué quieres ver.</p>
+    </div>
+
+    <div class="panel-tabs reveal" role="tablist" aria-label="Vistas del panel">
+      @for (vista of vistas(); track vista.image) {
+        <button
+          type="button"
+          role="tab"
+          class="panel-tab"
+          [class.on]="$index === indice()"
+          [attr.aria-selected]="$index === indice()"
+          (click)="elegir($index)"
+        >
+          {{ vista.title }}
+        </button>
+      }
+    </div>
+
+    <div class="panel-window reveal">
+      <div class="panel-bar">
+        <span class="panel-dot"></span>
+        <span class="panel-dot"></span>
+        <span class="panel-dot"></span>
+        <span class="panel-url">{{ host() }}</span>
+      </div>
+      <div class="panel-stack">
+        @for (vista of vistas(); track vista.image) {
+          <img
+            [src]="vista.image"
+            [alt]="vista.title + ' en ' + nombre()"
+            class="panel-shot"
+            [class.on]="$index === indice()"
+            [attr.aria-hidden]="$index !== indice()"
+            loading="lazy"
+          />
+        }
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <p class="panel-text">{{ actual().description }}</p>
+      <a routerLink="/contacto" class="btn btn-primary">Agendar demo gratuita</a>
+    </div>
+  </div>
+</section>

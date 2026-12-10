@@ -1,27 +1,36 @@
 <section class="detail-head">
-  <div class="container" [class.detail-head-grid]="!!product.heroImage">
-    <div class="detail-head-copy reveal reveal-left">
-      <a routerLink="/productos" class="back">← Productos</a>
-      <span class="eyebrow">{{ product.code }} · sys · {{ product.systemRef }}</span>
-      <h1 class="detail-title">{{ product.name }}</h1>
-      <p class="detail-desc">{{ product.description }}</p>
-      <div class="detail-actions">
-        <a routerLink="/contacto" class="btn btn-primary">Solicitar demo</a>
-        <a [href]="product.productionUrl" target="_blank" rel="noopener" class="btn btn-ghost-light">Ir al sistema ↗</a>
+  <div class="container">
+    <div class="detail-head-copy reveal">
+      <div>
+        <a routerLink="/productos" class="back">← Productos</a>
+        <span class="eyebrow">{{ product.code }}</span>
+        <h1 class="detail-title">{{ product.name }}</h1>
+      </div>
+      <div>
+        <p class="detail-desc">{{ product.description }}</p>
+        <div class="detail-actions">
+          <a routerLink="/contacto" class="btn btn-primary">Solicitar demo</a>
+          <a [href]="product.productionUrl" target="_blank" rel="noopener" class="btn btn-ghost-light">Ir al sistema ↗</a>
+        </div>
       </div>
     </div>
 
-    @if (product.heroImage) {
-      <div class="browser reveal reveal-right">
-        <div class="browser-bar">
-          <span class="browser-dot"></span>
-          <span class="browser-dot"></span>
-          <span class="browser-dot"></span>
-          <span class="browser-url">{{ host }}</span>
-        </div>
-        <img [src]="product.heroImage" [alt]="'Panel de ' + product.name" class="browser-shot" width="1024" height="458" />
+    <div class="browser reveal">
+      <div class="browser-bar">
+        <span class="browser-dot"></span>
+        <span class="browser-dot"></span>
+        <span class="browser-dot"></span>
+        <span class="browser-url">{{ host }}</span>
       </div>
-    }
+      <img
+        [src]="product.heroImage"
+        [alt]="'Panel de ' + product.name"
+        class="browser-shot"
+        [attr.width]="product.heroWidth"
+        [attr.height]="product.heroHeight"
+        fetchpriority="high"
+      />
+    </div>
   </div>
 </section>
 
@@ -39,27 +48,72 @@
   </div>
 </section>
 
-<app-demo-section [sistema]="product.systemRef" [nombre]="product.name" />
+@if (product.panel; as vistas) {
+  <app-product-panel [vistas]="vistas" [nombre]="product.name" [host]="host" />
+} @else {
+  <app-demo-section [sistema]="product.systemRef" [nombre]="product.name" />
+}
 
 @if (product.screenshots.length) {
   <section class="showcase">
     <div class="container">
-      <span class="eyebrow reveal">El sistema por dentro</span>
-      <h2 class="showcase-title reveal">Capturas reales en producción</h2>
-      @for (shot of product.screenshots; track shot.title) {
-        <div class="showcase-row reveal" [class.showcase-reverse]="$odd">
-          <div class="showcase-media">
-            <img [src]="shot.image" [alt]="shot.title" loading="lazy" />
-          </div>
-          <div class="showcase-copy">
-            <span class="showcase-index">0{{ $index + 1 }}</span>
-            <h3 class="showcase-name">{{ shot.title }}</h3>
-            <p class="showcase-text">{{ shot.description }}</p>
-          </div>
+      <span class="eyebrow reveal">Módulos</span>
+      <h2 class="showcase-title reveal">Todo lo que hace {{ product.name }}</h2>
+
+      @if (grupos().length > 1) {
+        <div class="showcase-filters reveal" role="tablist" aria-label="Áreas del sistema">
+          @for (nombre of grupos(); track nombre) {
+            <button
+              type="button"
+              role="tab"
+              class="showcase-filter"
+              [class.on]="nombre === grupo()"
+              [attr.aria-selected]="nombre === grupo()"
+              (click)="filtrar(nombre)"
+            >
+              {{ nombre }}
+            </button>
+          }
         </div>
       }
+
+      <div class="showcase-grid">
+        @for (shot of visibles(); track shot.image) {
+          <button type="button" class="showcase-card" (click)="abrir($index)">
+            <span class="showcase-media">
+              <img [src]="shot.image" [alt]="shot.title" loading="lazy" />
+            </span>
+            <span class="showcase-copy">
+              @if (shot.group) {
+                <span class="showcase-index">{{ shot.group }}</span>
+              }
+              <span class="showcase-name">{{ shot.title }}</span>
+              <span class="showcase-text">{{ shot.description }}</span>
+            </span>
+          </button>
+        }
+      </div>
     </div>
   </section>
+}
+
+@if (abierta(); as shot) {
+  <div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="shot.title" (click)="cerrar()">
+    <div class="viewer-box" (click)="$event.stopPropagation()">
+      <img [src]="shot.image" [alt]="shot.title" class="viewer-img" />
+      <div class="viewer-foot">
+        <div>
+          <p class="viewer-name">{{ shot.title }}</p>
+          <p class="viewer-text">{{ shot.description }}</p>
+        </div>
+        <div class="viewer-nav">
+          <button type="button" class="viewer-btn" (click)="mover(-1)" aria-label="Anterior">←</button>
+          <button type="button" class="viewer-btn" (click)="mover(1)" aria-label="Siguiente">→</button>
+          <button type="button" class="viewer-btn" (click)="cerrar()" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
 }
 
 <app-site-gallery [ubicacion]="product.slug" [titulo]="product.name + ' en negocios reales'" />

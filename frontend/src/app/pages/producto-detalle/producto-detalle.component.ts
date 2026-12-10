@@ -1,12 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PRODUCTS } from '../../data/products';
 import { PAGINAS_LOCALES, PaginaLocal } from '../../data/local-pages';
-import { Product } from '../../models/product.model';
+import { Product, ProductScreenshot } from '../../models/product.model';
 import { SITIO_URL, SeoService } from '../../core/seo.service';
 import { FaqListComponent } from '../../components/faq-list/faq-list.component';
 import { SiteGalleryComponent } from '../../components/site-gallery/site-gallery.component';
 import { DemoSectionComponent } from '../../components/demo-section/demo-section.component';
+import { ProductPanelComponent } from '../../components/product-panel/product-panel.component';
+
+const TODOS = 'Todos';
 
 const CATEGORIAS: Readonly<Record<Product['systemRef'], string>> = {
   pro8: 'BusinessApplication',
@@ -17,8 +20,9 @@ const CATEGORIAS: Readonly<Record<Product['systemRef'], string>> = {
 @Component({
   selector: 'app-producto-detalle',
   standalone: true,
-  imports: [RouterLink, FaqListComponent, SiteGalleryComponent, DemoSectionComponent],
+  imports: [RouterLink, FaqListComponent, SiteGalleryComponent, DemoSectionComponent, ProductPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown)': 'tecla($event)' },
   templateUrl: './producto-detalle.component.html',
   styleUrl: './producto-detalle.component.css',
 })
@@ -30,8 +34,63 @@ export class ProductoDetalleComponent {
   protected readonly product: Product;
   protected readonly soluciones: readonly PaginaLocal[];
 
+  protected readonly grupo = signal(TODOS);
+  protected readonly grupos = computed(() => [
+    TODOS,
+    ...new Set(
+      this.product.screenshots
+        .map((shot: ProductScreenshot) => shot.group)
+        .filter((nombre: string | undefined): nombre is string => nombre !== undefined),
+    ),
+  ]);
+  protected readonly visibles = computed(() =>
+    this.grupo() === TODOS
+      ? this.product.screenshots
+      : this.product.screenshots.filter((shot: ProductScreenshot) => shot.group === this.grupo()),
+  );
+  private readonly indiceAbierto = signal<number | null>(null);
+  protected readonly abierta = computed(() => {
+    const indice = this.indiceAbierto();
+    return indice === null ? null : (this.visibles()[indice] ?? null);
+  });
+
   protected get host(): string {
     return this.product.productionUrl.replace(/^https?:\/\//, '');
+  }
+
+  protected filtrar(nombre: string): void {
+    this.grupo.set(nombre);
+    this.indiceAbierto.set(null);
+  }
+
+  protected abrir(indice: number): void {
+    this.indiceAbierto.set(indice);
+  }
+
+  protected cerrar(): void {
+    this.indiceAbierto.set(null);
+  }
+
+  protected mover(paso: number): void {
+    const indice = this.indiceAbierto();
+    const total = this.visibles().length;
+    if (indice === null || total === 0) {
+      return;
+    }
+    this.indiceAbierto.set((indice + paso + total) % total);
+  }
+
+  protected tecla(evento: KeyboardEvent): void {
+    if (this.indiceAbierto() === null) {
+      return;
+    }
+    if (evento.key === 'Escape') {
+      this.cerrar();
+    } else if (evento.key === 'ArrowRight') {
+      this.mover(1);
+    } else if (evento.key === 'ArrowLeft') {
+      this.mover(-1);
+    }
   }
 
   constructor() {

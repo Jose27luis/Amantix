@@ -12,6 +12,8 @@ export const PRODUCTS: readonly Product[] = [
       'Sistema de facturación electrónica integral para Perú, conectado a SUNAT. Cada empresa opera con su propio RUC y base de datos aislada.',
     image: '/productos/prod-facturador.webp',
     heroImage: '/productos/facturador/facturador-hero.webp',
+    heroWidth: 1345,
+    heroHeight: 868,
     features: [
       {
         title: 'Comprobantes y guías',
@@ -26,60 +28,124 @@ export const PRODUCTS: readonly Product[] = [
         description: 'Almacenes, listas de precios, punto de venta, reportes y panel del contador.',
       },
     ],
+    panel: [
+      {
+        title: 'Resumen del mes',
+        description:
+          'Comprobantes emitidos, notas de venta, ventas totales y utilidad del mes, con lo cobrado y lo que falta cobrar.',
+        image: '/productos/facturador/panel-resumen.webp',
+      },
+      {
+        title: 'Qué se vende más',
+        description:
+          'Ventas por categoría y el ranking de tus productos más vendidos, para saber qué reponer y qué impulsar.',
+        image: '/productos/facturador/panel-productos.webp',
+      },
+      {
+        title: 'Últimas ventas',
+        description:
+          'Cada boleta, factura y nota de venta con su hora, canal, vendedor, estado y monto. Un clic y ves sus productos o su PDF.',
+        image: '/productos/facturador/panel-ventas.webp',
+      },
+    ],
     screenshots: [
       {
+        group: 'Ventas',
         title: 'Comprobantes conectados a SUNAT',
         description:
-          'Consulta tus facturas, boletas y notas en una sola lista, con el estado de cada una ante SUNAT. Descarga el XML, el PDF y la constancia (CDR) con un clic.',
+          'Tus facturas, boletas y notas en una sola lista, con el estado de cada una ante SUNAT. Descarga el XML, el PDF y la constancia (CDR) con un clic.',
         image: '/productos/facturador/facturador-comprobantes.webp',
       },
       {
+        group: 'Ventas',
         title: 'Emite una factura en segundos',
         description:
-          'Elige el tipo de comprobante y la serie, busca al cliente por nombre, DNI o RUC y agrega los productos. El sistema calcula el IGV y los totales por ti.',
+          'Elige el tipo de comprobante y la serie, busca al cliente por nombre, DNI o RUC y agrega los productos. El sistema calcula el IGV y los totales.',
         image: '/productos/facturador/facturador-emitir.webp',
       },
       {
+        group: 'Ventas',
         title: 'Punto de venta ágil',
         description:
-          'Vende por categorías o con lector de código de barras, arma el carrito y cobra en segundos. Pensado para el mostrador y la atención rápida.',
+          'Vende por categorías o con lector de código de barras, arma el carrito y cobra en segundos. Pensado para el mostrador.',
         image: '/productos/facturador/facturador-pos.webp',
       },
       {
+        group: 'Ventas',
+        title: 'Notas de venta',
+        description:
+          'Registra ventas internas por canal (salón, para llevar, POS) con su estado de pago, y conviértelas luego en boleta o factura.',
+        image: '/productos/facturador/facturador-notas.webp',
+      },
+      {
+        group: 'Ventas',
+        title: 'Cotizaciones',
+        description:
+          'Arma la cotización con tus productos, condición de pago y tiempo de validez, envíala en PDF y conviértela en venta cuando el cliente acepte.',
+        image: '/productos/facturador/facturador-cotizacion.webp',
+      },
+      {
+        group: 'Inventario',
         title: 'Productos e inventario',
         description:
           'Tu catálogo con código interno, código de barras, stock por almacén y precio de venta. Importa y exporta tus productos desde Excel.',
         image: '/productos/facturador/facturador-productos.webp',
       },
       {
-        title: 'Guías de remisión electrónicas',
-        description:
-          'Arma la guía con el motivo y la fecha de traslado, el punto de partida y de llegada, el conductor y el vehículo, lista para enviar a SUNAT.',
-        image: '/productos/facturador/facturador-guia.webp',
-      },
-      {
+        group: 'Compras',
         title: 'Compras y proveedores',
         description:
           'Registra las facturas de tus proveedores, controla lo que falta pagar y genera la guía desde la misma compra.',
         image: '/productos/facturador/facturador-compras.webp',
       },
       {
+        group: 'Compras',
         title: 'Tu cartera de clientes',
         description:
           'Clientes con DNI o RUC, siempre a mano al momento de vender. Impórtalos desde Excel o créalos mientras emites.',
         image: '/productos/facturador/facturador-clientes.webp',
       },
       {
+        group: 'SUNAT',
+        title: 'Guías de remisión electrónicas',
+        description:
+          'Arma la guía con el motivo y la fecha de traslado, el punto de partida y de llegada, el conductor y el vehículo, lista para enviar a SUNAT.',
+        image: '/productos/facturador/facturador-guia.webp',
+      },
+      {
+        group: 'SUNAT',
         title: 'SIRE de ventas',
         description:
           'Pide a SUNAT la propuesta del periodo, compárala con los comprobantes que emitiste y acéptala desde el sistema.',
         image: '/productos/facturador/facturador-sire.webp',
       },
       {
+        group: 'Finanzas',
+        title: 'Caja chica',
+        description:
+          'Abre y cierra caja por vendedor con su saldo inicial, y saca el reporte de efectivo, de productos y de ingresos de cada turno.',
+        image: '/productos/facturador/facturador-caja.webp',
+      },
+      {
+        group: 'Finanzas',
         title: 'Reportes para decidir',
         description:
           'Reportes de ventas, compras, clientes, productos, cotizaciones, comisiones y guías, listos para revisar o descargar.',
         image: '/productos/facturador/facturador-reportes.webp',
+      },
+      {
+        group: 'Configuración',
+        title: 'Un sistema para cada giro',
+        description:
+          'Activa los módulos que tu negocio necesita: hotel, farmacia, restaurante, suscripciones, trámite documentario o la app móvil.',
+        image: '/productos/facturador/facturador-giros.webp',
+      },
+      {
+        group: 'Configuración',
+        title: 'Configúralo a tu medida',
+        description:
+          'Bancos y cuentas, monedas, plantillas de PDF y ticket, detracciones, numeración, campos personalizados y atajos rápidos.',
+        image: '/productos/facturador/facturador-configuracion.webp',
       },
     ],
     faqs: [
@@ -109,7 +175,7 @@ export const PRODUCTS: readonly Product[] = [
           'Los planes empiezan en S/ 80 al mes e incluyen soporte por WhatsApp. En la página de planes ves qué trae cada uno.',
       },
     ],
-    productionUrl: 'https://facturito.tokefact.pe',
+    productionUrl: 'https://factix.cloud',
   },
   {
     slug: 'restaurant-sumaqta',
@@ -122,6 +188,8 @@ export const PRODUCTS: readonly Product[] = [
       'Sistema de gestión para restaurantes. El mozo toma la comanda desde el celular y la cocina o caja la imprime al instante.',
     image: '/productos/prod-restaurante.webp',
     heroImage: '/productos/restaurante/sumaqta-hero.png',
+    heroWidth: 1500,
+    heroHeight: 675,
     features: [
       {
         title: 'Comandas móviles',
@@ -207,7 +275,7 @@ export const PRODUCTS: readonly Product[] = [
           'Sí. Lleva el stock de insumos con su costo, merma y stock mínimo, y el historial de movimientos de cada insumo.',
       },
     ],
-    productionUrl: 'https://sumaq.tokefact.pe',
+    productionUrl: 'https://sumaqta.factix.cloud',
   },
   {
     slug: 'agente-amantix',
@@ -220,6 +288,8 @@ export const PRODUCTS: readonly Product[] = [
       'Plataforma SaaS para operar agentes multibancarios en Perú. Multi-tenant por subdominio, cada empresa con su base de datos aislada.',
     image: '/productos/prod-agente.webp',
     heroImage: '/productos/agente/agente-hero.png',
+    heroWidth: 1024,
+    heroHeight: 450,
     features: [
       {
         title: 'Caja multibilletera',
