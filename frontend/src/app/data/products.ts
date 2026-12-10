@@ -14,6 +14,15 @@ export const PRODUCTS: readonly Product[] = [
     heroImage: '/productos/facturador/facturador-hero.webp',
     heroWidth: 1345,
     heroHeight: 868,
+    heroNotes: [
+      { title: 'Ventas del mes', description: 'Lo que vendiste en el periodo y cuánto creció frente al anterior.', x: 30.5, y: 3.4 },
+      { title: 'Número de ventas', description: 'Cuántas ventas hiciste, comparado con el periodo anterior.', x: 63.9, y: 3.4 },
+      { title: 'Ticket promedio', description: 'Cuánto deja en promedio cada venta.', x: 97, y: 3.4 },
+      { title: 'Ventas por día', description: 'La curva diaria del mes, con el periodo anterior en línea punteada para comparar.', x: 11.6, y: 18.2 },
+      { title: 'Ventas por canal', description: 'Cuánto entra por cada canal. Con un clic filtras todo el panel por ese canal.', x: 80.6, y: 18.2 },
+      { title: 'Horas pico', description: 'Qué días y a qué horas vendes más, para organizar turnos y personal.', x: 9.4, y: 61.2 },
+      { title: 'Métodos de pago', description: 'Cómo te pagan tus clientes: efectivo, tarjeta, transferencia o billeteras digitales.', x: 80.2, y: 61.2 },
+    ],
     features: [
       {
         title: 'Comprobantes y guías',
@@ -34,18 +43,24 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Comprobantes emitidos, notas de venta, ventas totales y utilidad del mes, con lo cobrado y lo que falta cobrar.',
         image: '/productos/facturador/panel-resumen.webp',
+        width: 1345,
+        height: 598,
       },
       {
         title: 'Qué se vende más',
         description:
           'Ventas por categoría y el ranking de tus productos más vendidos, para saber qué reponer y qué impulsar.',
         image: '/productos/facturador/panel-productos.webp',
+        width: 1345,
+        height: 423,
       },
       {
         title: 'Últimas ventas',
         description:
           'Cada boleta, factura y nota de venta con su hora, canal, vendedor, estado y monto. Un clic y ves sus productos o su PDF.',
         image: '/productos/facturador/panel-ventas.webp',
+        width: 1345,
+        height: 510,
       },
     ],
     screenshots: [
@@ -55,6 +70,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Tus facturas, boletas y notas en una sola lista, con el estado de cada una ante SUNAT. Descarga el XML, el PDF y la constancia (CDR) con un clic.',
         image: '/productos/facturador/facturador-comprobantes.webp',
+        width: 1440,
+        height: 590,
       },
       {
         group: 'Ventas',
@@ -62,6 +79,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Elige el tipo de comprobante y la serie, busca al cliente por nombre, DNI o RUC y agrega los productos. El sistema calcula el IGV y los totales.',
         image: '/productos/facturador/facturador-emitir.webp',
+        width: 1440,
+        height: 740,
       },
       {
         group: 'Ventas',
@@ -69,6 +88,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Vende por categorías o con lector de código de barras, arma el carrito y cobra en segundos. Pensado para el mostrador.',
         image: '/productos/facturador/facturador-pos.webp',
+        width: 1440,
+        height: 900,
       },
       {
         group: 'Ventas',
@@ -76,6 +97,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Registra ventas internas por canal (salón, para llevar, POS) con su estado de pago, y conviértelas luego en boleta o factura.',
         image: '/productos/facturador/facturador-notas.webp',
+        width: 1440,
+        height: 678,
       },
       {
         group: 'Ventas',
@@ -83,6 +106,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Arma la cotización con tus productos, condición de pago y tiempo de validez, envíala en PDF y conviértela en venta cuando el cliente acepte.',
         image: '/productos/facturador/facturador-cotizacion.webp',
+        width: 1440,
+        height: 620,
       },
       {
         group: 'Inventario',
@@ -90,6 +115,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Tu catálogo con código interno, código de barras, stock por almacén y precio de venta. Importa y exporta tus productos desde Excel.',
         image: '/productos/facturador/facturador-productos.webp',
+        width: 1440,
+        height: 900,
       },
       {
         group: 'Compras',
@@ -97,6 +124,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Registra las facturas de tus proveedores, controla lo que falta pagar y genera la guía desde la misma compra.',
         image: '/productos/facturador/facturador-compras.webp',
+        width: 1440,
+        height: 560,
       },
       {
         group: 'Compras',
@@ -104,6 +133,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Clientes con DNI o RUC, siempre a mano al momento de vender. Impórtalos desde Excel o créalos mientras emites.',
         image: '/productos/facturador/facturador-clientes.webp',
+        width: 1440,
+        height: 900,
       },
       {
         group: 'SUNAT',
@@ -111,6 +142,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Arma la guía con el motivo y la fecha de traslado, el punto de partida y de llegada, el conductor y el vehículo, lista para enviar a SUNAT.',
         image: '/productos/facturador/facturador-guia.webp',
+        width: 1440,
+        height: 900,
       },
       {
         group: 'SUNAT',
@@ -118,6 +151,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Pide a SUNAT la propuesta del periodo, compárala con los comprobantes que emitiste y acéptala desde el sistema.',
         image: '/productos/facturador/facturador-sire.webp',
+        width: 1440,
+        height: 570,
       },
       {
         group: 'Finanzas',
@@ -125,6 +160,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Abre y cierra caja por vendedor con su saldo inicial, y saca el reporte de efectivo, de productos y de ingresos de cada turno.',
         image: '/productos/facturador/facturador-caja.webp',
+        width: 1440,
+        height: 560,
       },
       {
         group: 'Finanzas',
@@ -132,6 +169,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Reportes de ventas, compras, clientes, productos, cotizaciones, comisiones y guías, listos para revisar o descargar.',
         image: '/productos/facturador/facturador-reportes.webp',
+        width: 1440,
+        height: 900,
       },
       {
         group: 'Configuración',
@@ -139,6 +178,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Activa los módulos que tu negocio necesita: hotel, farmacia, restaurante, suscripciones, trámite documentario o la app móvil.',
         image: '/productos/facturador/facturador-giros.webp',
+        width: 1440,
+        height: 820,
       },
       {
         group: 'Configuración',
@@ -146,6 +187,8 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Bancos y cuentas, monedas, plantillas de PDF y ticket, detracciones, numeración, campos personalizados y atajos rápidos.',
         image: '/productos/facturador/facturador-configuracion.webp',
+        width: 1440,
+        height: 820,
       },
     ],
     faqs: [
@@ -210,42 +253,56 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Arma el pedido tocando los platos por categoría, controla el stock disponible y envía la comanda a cocina en segundos.',
         image: '/productos/restaurante/sumaqta-pos.png',
+        width: 1351,
+        height: 609,
       },
       {
         title: 'División de cuentas por comensal',
         description:
           'Reparte los productos de la mesa entre varias personas, factura a cada una por separado o cobra el restante.',
         image: '/productos/restaurante/sumaqta-division.png',
+        width: 725,
+        height: 573,
       },
       {
         title: 'Cobro con boleta electrónica',
         description:
           'Elige boleta o factura, registra el pago y emite el comprobante electrónico al instante, conectado a SUNAT.',
         image: '/productos/restaurante/sumaqta-cobro.png',
+        width: 718,
+        height: 573,
       },
       {
         title: 'Historial de mesas',
         description:
           'Consulta la actividad de cada mesa por rango de fechas: cuáles tuvieron movimiento y cuántas ventas, con acceso a su historial.',
         image: '/productos/restaurante/sumaqta-historial-mesas.png',
+        width: 1341,
+        height: 596,
       },
       {
         title: 'Para llevar y delivery',
         description:
           'Registra y consulta las ventas para llevar con su comanda, canal y total del día, separadas del salón.',
         image: '/productos/restaurante/sumaqta-delivery.png',
+        width: 1321,
+        height: 294,
       },
       {
         title: 'Carta y productos',
         description:
           'Administra la carta con precios, categorías, stock y visibilidad de cada plato en el restaurante.',
         image: '/productos/restaurante/sumaqta-carta.png',
+        width: 1087,
+        height: 506,
       },
       {
         title: 'Control de insumos',
         description:
           'Lleva el stock de insumos con costo, merma y stock mínimo, con historial de movimientos por insumo.',
         image: '/productos/restaurante/sumaqta-insumos.png',
+        width: 1082,
+        height: 503,
       },
     ],
     faqs: [
@@ -310,24 +367,32 @@ export const PRODUCTS: readonly Product[] = [
         description:
           'Registra depósitos, giros, retiros, pagos de servicio y préstamos contra cualquier billetera: BCP, BBVA, Interbank, Yape, Plin, Tunki y efectivo, con su comisión.',
         image: '/productos/agente/agente-atencion.png',
+        width: 1340,
+        height: 584,
       },
       {
         title: 'Historial de operaciones',
         description:
           'Consulta y filtra todas las operaciones por fecha, tipo y billetera, con monto, comisión y estado; exporta a PDF o Excel y reimprime el ticket.',
         image: '/productos/agente/agente-operaciones.png',
+        width: 1120,
+        height: 555,
       },
       {
         title: 'Billeteras y fuentes de fondos',
         description:
           'Administra bancos, billeteras digitales y efectivo con su saldo, y agrega nuevas fuentes según tu operación.',
         image: '/productos/agente/agente-billeteras.png',
+        width: 1146,
+        height: 463,
       },
       {
         title: 'Reporte y cierre diario',
         description:
           'Resumen del día por billetera y tipo de operación: ingresos, salidas, comisiones y cargos del banco para cuadrar la caja.',
         image: '/productos/agente/agente-reporte.png',
+        width: 1500,
+        height: 678,
       },
     ],
     faqs: [

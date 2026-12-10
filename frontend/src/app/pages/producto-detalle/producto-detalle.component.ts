@@ -34,6 +34,7 @@ export class ProductoDetalleComponent {
   protected readonly product: Product;
   protected readonly soluciones: readonly PaginaLocal[];
 
+  protected readonly notaActiva = signal<number | null>(null);
   protected readonly grupo = signal(TODOS);
   protected readonly grupos = computed(() => [
     TODOS,

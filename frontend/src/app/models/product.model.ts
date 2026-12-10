@@ -7,7 +7,16 @@ export interface ProductScreenshot {
   readonly title: string;
   readonly description: string;
   readonly image: string;
+  readonly width: number;
+  readonly height: number;
   readonly group?: string;
+}
+
+export interface ProductHeroNote {
+  readonly title: string;
+  readonly description: string;
+  readonly x: number;
+  readonly y: number;
 }
 
 export interface PreguntaFrecuente {
@@ -26,6 +35,7 @@ export interface Product {
   readonly heroImage: string;
   readonly heroWidth: number;
   readonly heroHeight: number;
+  readonly heroNotes?: readonly ProductHeroNote[];
   readonly features: readonly ProductFeature[];
   readonly panel?: readonly ProductScreenshot[];
   readonly screenshots: readonly ProductScreenshot[];

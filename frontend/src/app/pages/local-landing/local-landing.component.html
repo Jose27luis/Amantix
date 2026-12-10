@@ -109,6 +109,8 @@
       </div>
     </div>
   </section>
+} @else if (producto.panel) {
+  <app-product-panel [vistas]="producto.panel" [nombre]="producto.name" [host]="host" />
 } @else {
   <app-demo-section [sistema]="producto.systemRef" [nombre]="producto.name" />
 }

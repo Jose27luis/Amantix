@@ -88,6 +88,105 @@
   height: auto;
 }
 
+.browser-stage {
+  position: relative;
+}
+
+.hotspot {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  border: 2px solid var(--cloud);
+  background: var(--brass);
+  color: var(--ink);
+  font: 800 0.85rem/1 var(--font-mono);
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(176, 137, 79, 0.55), 0 6px 14px rgba(15, 29, 46, 0.35);
+  animation: hotspot-pulse 2.4s ease-out infinite;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hotspot.on {
+  transform: scale(1.25);
+  background: var(--ink);
+  color: var(--cloud);
+  animation: none;
+}
+
+@keyframes hotspot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(176, 137, 79, 0.55), 0 6px 14px rgba(15, 29, 46, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(176, 137, 79, 0), 0 6px 14px rgba(15, 29, 46, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(176, 137, 79, 0), 0 6px 14px rgba(15, 29, 46, 0.35);
+  }
+}
+
+.notes {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.note.on {
+  border-color: var(--brass);
+  background: rgba(176, 137, 79, 0.1);
+}
+
+.note-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--ink);
+  font: 800 0.8rem/1 var(--font-mono);
+}
+
+.note-title {
+  display: block;
+  color: var(--cloud);
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.note-text {
+  display: block;
+  color: var(--line-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .hotspot {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    font-size: 0.7rem;
+  }
+}
+
 .features {
   padding: 80px 0;
 }

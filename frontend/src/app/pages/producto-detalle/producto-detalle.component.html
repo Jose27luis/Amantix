@@ -22,15 +22,52 @@
         <span class="browser-dot"></span>
         <span class="browser-url">{{ host }}</span>
       </div>
-      <img
-        [src]="product.heroImage"
-        [alt]="'Panel de ' + product.name"
-        class="browser-shot"
-        [attr.width]="product.heroWidth"
-        [attr.height]="product.heroHeight"
-        fetchpriority="high"
-      />
+      <div class="browser-stage">
+        <img
+          [src]="product.heroImage"
+          [alt]="'Panel de ' + product.name"
+          class="browser-shot"
+          [attr.width]="product.heroWidth"
+          [attr.height]="product.heroHeight"
+          fetchpriority="high"
+        />
+        @for (nota of product.heroNotes ?? []; track nota.title) {
+          <button
+            type="button"
+            class="hotspot"
+            [class.on]="notaActiva() === $index"
+            [style.left.%]="nota.x"
+            [style.top.%]="nota.y"
+            [attr.aria-label]="nota.title"
+            (mouseenter)="notaActiva.set($index)"
+            (mouseleave)="notaActiva.set(null)"
+            (focus)="notaActiva.set($index)"
+            (blur)="notaActiva.set(null)"
+          >
+            {{ $index + 1 }}
+          </button>
+        }
+      </div>
     </div>
+
+    @if (product.heroNotes; as notas) {
+      <ol class="notes">
+        @for (nota of notas; track nota.title) {
+          <li
+            class="note"
+            [class.on]="notaActiva() === $index"
+            (mouseenter)="notaActiva.set($index)"
+            (mouseleave)="notaActiva.set(null)"
+          >
+            <span class="note-num">{{ $index + 1 }}</span>
+            <span>
+              <strong class="note-title">{{ nota.title }}</strong>
+              <span class="note-text">{{ nota.description }}</span>
+            </span>
+          </li>
+        }
+      </ol>
+    }
   </div>
 </section>
 

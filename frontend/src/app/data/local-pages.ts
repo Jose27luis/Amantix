@@ -4,6 +4,7 @@ import { TipoIlustracion } from '../components/rubro-illustration/rubro-illustra
 export interface Beneficio {
   readonly titulo: string;
   readonly descripcion: string;
+  readonly capturas?: readonly string[];
 }
 
 export interface PaginaLocal {
@@ -47,9 +48,21 @@ export const PAGINAS_LOCALES: readonly PaginaLocal[] = [
       'Además de facturar, controlas tu inventario, vendes desde el punto de venta, revisas tus reportes y le das acceso a tu contador. Todo en un solo sistema y con tu información separada de la de otras empresas.',
     ],
     beneficios: [
-      { titulo: 'Válido ante SUNAT', descripcion: 'Facturas, boletas, notas de crédito y débito y guías de remisión electrónicas, con el estado de cada comprobante a la vista.' },
-      { titulo: 'Inventario y punto de venta', descripcion: 'Almacenes, listas de precios y venta rápida en mostrador, con cambio de moneda.' },
-      { titulo: 'SIRE y panel del contador', descripcion: 'Registro de compras y ventas desde SUNAT y un acceso para que tu contador revise todo.' },
+      {
+        titulo: 'Válido ante SUNAT',
+        descripcion: 'Facturas, boletas, notas de crédito y débito y guías de remisión electrónicas, con el estado de cada comprobante a la vista.',
+        capturas: ['/productos/facturador/facturador-comprobantes.webp', '/productos/facturador/facturador-guia.webp'],
+      },
+      {
+        titulo: 'Inventario y punto de venta',
+        descripcion: 'Almacenes, listas de precios y venta rápida en mostrador, con cambio de moneda.',
+        capturas: ['/productos/facturador/facturador-pos.webp', '/productos/facturador/facturador-productos.webp'],
+      },
+      {
+        titulo: 'SIRE y panel del contador',
+        descripcion: 'Registro de compras y ventas desde SUNAT y un acceso para que tu contador revise todo.',
+        capturas: ['/productos/facturador/facturador-sire.webp', '/productos/facturador/facturador-reportes.webp'],
+      },
       { titulo: 'Soporte en tu ciudad', descripcion: 'Te atendemos por WhatsApp y, si hace falta, en persona en Puerto Maldonado.' },
     ],
     rubros: ['Bodegas y minimarkets', 'Ferreterías', 'Distribuidoras', 'Hoteles y hospedajes', 'Tiendas de ropa', 'Estudios contables'],
@@ -90,10 +103,26 @@ export const PAGINAS_LOCALES: readonly PaginaLocal[] = [
       'El mozo registra el pedido en su celular, la comanda se imprime en cocina y, al cerrar la cuenta, emites el comprobante electrónico. También controlas tus insumos y tus ventas para llevar y delivery.',
     ],
     beneficios: [
-      { titulo: 'Comandas desde el celular', descripcion: 'El mozo arma el pedido por mesa y la cocina lo recibe sin papelitos ni gritos.' },
-      { titulo: 'Mesas y división de cuentas', descripcion: 'Ves qué mesas están ocupadas y repartes la cuenta entre varios comensales.' },
-      { titulo: 'Boleta o factura al cobrar', descripcion: 'El comprobante electrónico sale en el momento, conectado a SUNAT.' },
-      { titulo: 'Insumos y delivery', descripcion: 'Stock de insumos con costo y merma, y ventas para llevar separadas del salón.' },
+      {
+        titulo: 'Comandas desde el celular',
+        descripcion: 'El mozo arma el pedido por mesa y la cocina lo recibe sin papelitos ni gritos.',
+        capturas: ['/productos/restaurante/sumaqta-pos.png', '/productos/restaurante/sumaqta-carta.png'],
+      },
+      {
+        titulo: 'Mesas y división de cuentas',
+        descripcion: 'Ves qué mesas están ocupadas y repartes la cuenta entre varios comensales.',
+        capturas: ['/productos/restaurante/sumaqta-division.png', '/productos/restaurante/sumaqta-historial-mesas.png'],
+      },
+      {
+        titulo: 'Boleta o factura al cobrar',
+        descripcion: 'El comprobante electrónico sale en el momento, conectado a SUNAT.',
+        capturas: ['/productos/restaurante/sumaqta-cobro.png'],
+      },
+      {
+        titulo: 'Insumos y delivery',
+        descripcion: 'Stock de insumos con costo y merma, y ventas para llevar separadas del salón.',
+        capturas: ['/productos/restaurante/sumaqta-insumos.png', '/productos/restaurante/sumaqta-delivery.png'],
+      },
     ],
     rubros: ['Restaurantes', 'Pollerías', 'Cevicherías', 'Cafeterías', 'Chifas', 'Juguerías'],
     pasos: PASOS_COMUNES,
@@ -133,10 +162,26 @@ export const PAGINAS_LOCALES: readonly PaginaLocal[] = [
       'Cada cajero registra ingresos y salidas contra BCP, BBVA, Interbank, Yape, Plin, Tunki, Western Union o efectivo. Al final del día, el reporte te dice cuánto debe haber en cada billetera.',
     ],
     beneficios: [
-      { titulo: 'Caja por billetera', descripcion: 'El saldo de cada banco, billetera digital y efectivo, siempre al día.' },
-      { titulo: 'Comisiones automáticas', descripcion: 'Cada operación guarda su comisión y el reporte las suma por billetera.' },
-      { titulo: 'Préstamos y boletas', descripcion: 'Otorgas préstamos y emites boletas SUNAT desde la misma operación.' },
-      { titulo: 'Cierre diario', descripcion: 'Cuadras la caja antes de cerrar y detectas diferencias el mismo día.' },
+      {
+        titulo: 'Caja por billetera',
+        descripcion: 'El saldo de cada banco, billetera digital y efectivo, siempre al día.',
+        capturas: ['/productos/agente/agente-billeteras.png'],
+      },
+      {
+        titulo: 'Comisiones automáticas',
+        descripcion: 'Cada operación guarda su comisión y el reporte las suma por billetera.',
+        capturas: ['/productos/agente/agente-operaciones.png'],
+      },
+      {
+        titulo: 'Préstamos y boletas',
+        descripcion: 'Otorgas préstamos y emites boletas SUNAT desde la misma operación.',
+        capturas: ['/productos/agente/agente-atencion.png'],
+      },
+      {
+        titulo: 'Cierre diario',
+        descripcion: 'Cuadras la caja antes de cerrar y detectas diferencias el mismo día.',
+        capturas: ['/productos/agente/agente-reporte.png'],
+      },
     ],
     rubros: ['Agentes multibancarios', 'Agentes BCP', 'Agentes BBVA', 'Agentes Interbank', 'Casas de giros', 'Bodegas con agente'],
     pasos: PASOS_COMUNES,
@@ -176,10 +221,26 @@ export const PAGINAS_LOCALES: readonly PaginaLocal[] = [
       'Cada venta descuenta el lote correcto y tú ves qué productos se están por vencer y cuáles necesitas reponer, con reportes para ti y para tu contador.',
     ],
     beneficios: [
-      { titulo: 'Lotes y vencimientos', descripcion: 'Cada producto con su lote y fecha de vencimiento, y la venta toma el lote que corresponde.' },
-      { titulo: 'Venta rápida en mostrador', descripcion: 'Punto de venta con búsqueda de productos y boleta o factura en segundos.' },
-      { titulo: 'Inventario al día', descripcion: 'Stock por almacén y reportes para saber qué reponer.' },
-      { titulo: 'Válido ante SUNAT', descripcion: 'Comprobantes electrónicos enviados a SUNAT y acceso para tu contador.' },
+      {
+        titulo: 'Lotes y vencimientos',
+        descripcion: 'Cada producto con su lote y fecha de vencimiento, y la venta toma el lote que corresponde.',
+        capturas: ['/productos/facturador/facturador-giros.webp'],
+      },
+      {
+        titulo: 'Venta rápida en mostrador',
+        descripcion: 'Punto de venta con búsqueda de productos y boleta o factura en segundos.',
+        capturas: ['/productos/facturador/facturador-pos.webp', '/productos/facturador/facturador-emitir.webp'],
+      },
+      {
+        titulo: 'Inventario al día',
+        descripcion: 'Stock por almacén y reportes para saber qué reponer.',
+        capturas: ['/productos/facturador/facturador-productos.webp', '/productos/facturador/facturador-reportes.webp'],
+      },
+      {
+        titulo: 'Válido ante SUNAT',
+        descripcion: 'Comprobantes electrónicos enviados a SUNAT y acceso para tu contador.',
+        capturas: ['/productos/facturador/facturador-comprobantes.webp', '/productos/facturador/facturador-sire.webp'],
+      },
     ],
     rubros: ['Farmacias', 'Boticas', 'Droguerías', 'Cadenas de boticas', 'Farmacias de clínicas', 'Veterinarias'],
     pasos: PASOS_COMUNES,

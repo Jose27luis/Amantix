@@ -2,16 +2,19 @@ import { ChangeDetectionStrategy, Component, Signal, computed, inject } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Observable, catchError, of } from 'rxjs';
-import { ImagenSitio, SiteContentService } from '../../core/site-content.service';
+import { ImagenSitio, SeccionImagen, SiteContentService } from '../../core/site-content.service';
 import { Beneficio, PAGINAS_LOCALES, PaginaLocal } from '../../data/local-pages';
 import { PRODUCTS } from '../../data/products';
-import { Product } from '../../models/product.model';
+import { Product, ProductScreenshot } from '../../models/product.model';
 import { SITIO_URL, SeoService } from '../../core/seo.service';
 import { enlaceWhatsapp } from '../../core/contact';
 import { FaqListComponent } from '../../components/faq-list/faq-list.component';
 import { RubroIllustrationComponent } from '../../components/rubro-illustration/rubro-illustration.component';
 import { DemoSectionComponent } from '../../components/demo-section/demo-section.component';
 import { ScreenFrameComponent } from '../../components/screen-frame/screen-frame.component';
+import { ProductPanelComponent } from '../../components/product-panel/product-panel.component';
+
+const SECCIONES_BENEFICIO: readonly SeccionImagen[] = ['beneficio-1', 'beneficio-2', 'beneficio-3', 'beneficio-4'];
 
 interface BeneficioConImagenes {
   readonly beneficio: Beneficio;
@@ -22,7 +25,7 @@ interface BeneficioConImagenes {
 @Component({
   selector: 'app-local-landing',
   standalone: true,
-  imports: [RouterLink, FaqListComponent, RubroIllustrationComponent, DemoSectionComponent, ScreenFrameComponent],
+  imports: [RouterLink, FaqListComponent, RubroIllustrationComponent, DemoSectionComponent, ScreenFrameComponent, ProductPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './local-landing.component.html',
   styleUrl: './local-landing.component.css',
@@ -39,14 +42,22 @@ export class LocalLandingComponent {
   protected readonly fotoPortada = computed((): ImagenSitio | null => this.fotos().find((foto: ImagenSitio) => foto.seccion === 'portada') ?? null);
   protected readonly capturasControl = computed((): readonly ImagenSitio[] => this.fotos().filter((foto: ImagenSitio) => foto.seccion === 'control'));
   private readonly beneficios = computed((): readonly BeneficioConImagenes[] =>
-    this.pagina.beneficios.map((beneficio: Beneficio, indice: number) => ({
-      beneficio,
-      numero: indice + 1,
-      imagenes: this.fotos().filter((foto: ImagenSitio) => foto.seccion === `beneficio-${indice + 1}`),
-    })),
+    this.pagina.beneficios.map((beneficio: Beneficio, indice: number) => {
+      const seccion: SeccionImagen = SECCIONES_BENEFICIO[indice] ?? 'beneficio-4';
+      const subidas = this.fotos().filter((foto: ImagenSitio) => foto.seccion === seccion);
+      return {
+        beneficio,
+        numero: indice + 1,
+        imagenes: subidas.length > 0 ? subidas : this.capturasDelProducto(beneficio.capturas ?? [], seccion),
+      };
+    }),
   );
   protected readonly beneficiosConImagen = computed(() => this.beneficios().filter((item: BeneficioConImagenes) => item.imagenes.length > 0));
   protected readonly beneficiosSinImagen = computed(() => this.beneficios().filter((item: BeneficioConImagenes) => item.imagenes.length === 0));
+
+  protected get host(): string {
+    return this.producto.productionUrl.replace(/^https?:\/\//, '');
+  }
 
   constructor() {
     const slug = inject(ActivatedRoute).snapshot.paramMap.get('slug');
@@ -72,6 +83,23 @@ export class LocalLandingComponent {
         indexar: false,
       });
     }
+  }
+
+  private capturasDelProducto(rutas: readonly string[], seccion: SeccionImagen): readonly ImagenSitio[] {
+    return rutas
+      .map((ruta: string) => this.producto.screenshots.find((shot: ProductScreenshot) => shot.image === ruta))
+      .filter((shot: ProductScreenshot | undefined): shot is ProductScreenshot => shot !== undefined)
+      .map((shot: ProductScreenshot, orden: number) => ({
+        id: 0,
+        ubicacion: this.pagina.slug,
+        seccion,
+        titulo: shot.title,
+        url: shot.image,
+        ancho: shot.width,
+        alto: shot.height,
+        orden,
+        visible: true,
+      }));
   }
 
   private aplicarSeo(pagina: PaginaLocal): void {
