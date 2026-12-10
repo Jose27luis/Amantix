@@ -32,7 +32,8 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.45));
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 66%, transparent 100%);
   animation: floatProducts 8s ease-in-out infinite;
 }
 
